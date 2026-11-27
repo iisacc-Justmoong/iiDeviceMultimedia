@@ -13,14 +13,14 @@
     {
       "document_id": "urn:iisacc:document:b4893d3068b31d0a488cb152bc72ba027efb3c657fbc91317a5dc0e1d111dad3",
       "source": "AGENT.md",
-      "agent_json": "docs/entrypoints/AGENT.agent.json",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
       "source_sha256": "6ba88add777b95adeb2109094974af338270e6214f752ca9b80323e5be0593b9",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:b45df40b3c523912f4174ddb3b01f0b0eaee076ec651ed95a6ab852c572475ee",
       "source": "README.md",
-      "agent_json": "docs/entrypoints/README.agent.json",
+      "agent_json": "docs/Entrypoints/README.agent.json",
       "source_sha256": "a689239b600a280c53d51e1be028883b52b6b573c596a17751393f6bdeec8ea4",
       "role": "overview"
     },
@@ -35,7 +35,7 @@
       "document_id": "urn:iisacc:document:1a654a8f14fccaa2f42ba25ab1d5c5dbeb443b9334d556daf4bd3d6a390101f2",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "ee8c0b25e81aa0612abf77cdf20228af41d2254d2338af3b5cab621e3800f9d0",
+      "source_sha256": "98a6387c036467e678317281e58153f032964f86e8e43abbec82b34cf9c506fe",
       "role": "overview"
     },
     {
@@ -56,21 +56,21 @@
       "document_id": "urn:iisacc:document:0aa08a2ab2f761410bcd20c6cb97b5a8b53ec751ea07cee8e4427b833a770756",
       "source": "docs/documentation-structure.md",
       "agent_json": "docs/documentation-structure.agent.json",
-      "source_sha256": "d2b50f98dedf23ebd875d2428d9f48fb7a12251130515e8501efc5d99379f485",
+      "source_sha256": "4637970107af01b0c0b1a2e7bb048cf1d7ba31973b89c5ada47273cff0ce92de",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:74a1a50f43dab0ae44ae100826bc166f468fa6c995b0f0c7093e97c1683f5a44",
       "source": "docs/extraction.md",
       "agent_json": "docs/extraction.agent.json",
-      "source_sha256": "eba9ccc6f23219c71c04129139c62bbd64b627059e3f354cb38b97a64a015fff",
+      "source_sha256": "d1c6401a5a641b037572d6f7e9002744c31fa883435916978186e6b72f3fe469",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:266f891bb11b523670cbffb1b53f3c03859a00abab724c64d356946d2f87fb08",
       "source": "docs/hardware.md",
       "agent_json": "docs/hardware.agent.json",
-      "source_sha256": "7e9d0cf30c299060c7de8317d413f82c13ec383af8c18032aa6ace21bf8135a2",
+      "source_sha256": "732a68d52a499c11777840b96378dd7e961b234561f621a513757136ee94e045",
       "role": "guide"
     },
     {
@@ -84,7 +84,7 @@
       "document_id": "urn:iisacc:document:6f11709cd1b437e9b71d82d59c1c74de66fc0723fe04fb2faa8df53bd700f818",
       "source": "docs/validation.md",
       "agent_json": "docs/validation.agent.json",
-      "source_sha256": "93e13cd873311601d7b779269bb333004fa35174991cd318132a24c782d78b62",
+      "source_sha256": "360c2334443b8bbf6a4918aa799ba57489bc66b3ff4402f05db9c8a43e18e05c",
       "role": "guide"
     }
   ],

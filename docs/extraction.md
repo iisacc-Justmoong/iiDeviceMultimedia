@@ -13,12 +13,10 @@ from generic runtime and byte I/O. No device algorithms or backend semantics are
 rewritten. The moved families are USB/HID, BLE central/GATT, float32 PCM and MIDI
 UMP, including their protocol parsers and private platform implementations.
 
-| Former Core file family | New location |
-| --- | --- |
-| `src/IO/Hardware*` | `iiDeviceMultimedia/src/IO/Hardware*` |
-| `src/IO/Protocols.h/.cpp` | `iiDeviceMultimedia/src/IO/Protocols.h/.cpp` |
-| Hardware, state and protocol tests | `iiDeviceMultimedia/tests/` |
-| Hardware example and contract | `iiDeviceMultimedia/examples/` and `docs/` |
+- Former Core file family: `src/IO/Hardware*`; New location: `iiDeviceMultimedia/src/IO/Hardware*`
+- Former Core file family: `src/IO/Protocols.h/.cpp`; New location: `iiDeviceMultimedia/src/IO/Protocols.h/.cpp`
+- Former Core file family: Hardware, state and protocol tests; New location: `iiDeviceMultimedia/tests/`
+- Former Core file family: Hardware example and contract; New location: `iiDeviceMultimedia/examples/` and `docs/`
 
 The stable C++ names `ii::io::Hardware`, device records and `ii::io::protocol`
 remain unchanged. Update public includes from `iiSDKCore/IO/Hardware.h` and

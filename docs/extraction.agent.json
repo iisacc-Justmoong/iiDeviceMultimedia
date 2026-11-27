@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/extraction.md",
-    "sha256": "eba9ccc6f23219c71c04129139c62bbd64b627059e3f354cb38b97a64a015fff",
-    "bytes": 2945,
-    "line_count": 50,
+    "sha256": "d1c6401a5a641b037572d6f7e9002744c31fa883435916978186e6b72f3fe469",
+    "bytes": 3032,
+    "line_count": 48,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -84,101 +84,101 @@
     },
     {
       "id": "b000009",
-      "kind": "table",
       "start_line": 16,
-      "end_line": 21,
-      "raw": "| Former Core file family | New location |\n| --- | --- |\n| `src/IO/Hardware*` | `iiDeviceMultimedia/src/IO/Hardware*` |\n| `src/IO/Protocols.h/.cpp` | `iiDeviceMultimedia/src/IO/Protocols.h/.cpp` |\n| Hardware, state and protocol tests | `iiDeviceMultimedia/tests/` |\n| Hardware example and contract | `iiDeviceMultimedia/examples/` and `docs/` |\n",
-      "columns": [
-        "Former Core file family",
-        "New location"
-      ],
-      "rows": [
-        [
-          "`src/IO/Hardware*`",
-          "`iiDeviceMultimedia/src/IO/Hardware*`"
-        ],
-        [
-          "`src/IO/Protocols.h/.cpp`",
-          "`iiDeviceMultimedia/src/IO/Protocols.h/.cpp`"
-        ],
-        [
-          "Hardware, state and protocol tests",
-          "`iiDeviceMultimedia/tests/`"
-        ],
-        [
-          "Hardware example and contract",
-          "`iiDeviceMultimedia/examples/` and `docs/`"
-        ]
+      "end_line": 19,
+      "raw": "- Former Core file family: `src/IO/Hardware*`; New location: `iiDeviceMultimedia/src/IO/Hardware*`\n- Former Core file family: `src/IO/Protocols.h/.cpp`; New location: `iiDeviceMultimedia/src/IO/Protocols.h/.cpp`\n- Former Core file family: Hardware, state and protocol tests; New location: `iiDeviceMultimedia/tests/`\n- Former Core file family: Hardware example and contract; New location: `iiDeviceMultimedia/examples/` and `docs/`\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Former Core file family: `src/IO/Hardware*`; New location: `iiDeviceMultimedia/src/IO/Hardware*`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Former Core file family: `src/IO/Protocols.h/.cpp`; New location: `iiDeviceMultimedia/src/IO/Protocols.h/.cpp`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Former Core file family: Hardware, state and protocol tests; New location: `iiDeviceMultimedia/tests/`",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Former Core file family: Hardware example and contract; New location: `iiDeviceMultimedia/examples/` and `docs/`",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 22,
-      "end_line": 22,
+      "start_line": 20,
+      "end_line": 20,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 23,
-      "end_line": 29,
+      "start_line": 21,
+      "end_line": 27,
       "raw": "The stable C++ names `ii::io::Hardware`, device records and `ii::io::protocol`\nremain unchanged. Update public includes from `iiSDKCore/IO/Hardware.h` and\n`iiSDKCore/IO/Protocols.h` to the corresponding `iiDeviceMultimedia/IO/` paths.\nLink `iiDeviceMultimedia::iiDeviceMultimedia`; its package imports Core 0.12+.\nDo not combine this package with a pre-extraction Core that still exports device\nsymbols. Existing hardware consumers must rebuild and relink. Generic Core APIs\nand behavior remain unchanged; Core-only consumers need no device package.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 30,
-      "end_line": 30,
+      "start_line": 28,
+      "end_line": 28,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 31,
-      "end_line": 36,
+      "start_line": 29,
+      "end_line": 34,
       "raw": "No forwarding header or Core dependency on the new module is introduced. Core\nconfiguration removes its two stale generated device headers; installing Core\n0.12 removes exactly those obsolete headers formerly owned by Core in that\nprefix, including DESTDIR staging. It does not remove the prefix or unrelated\nfiles. Validation covers a Core 0.11-to-0.12 prefix upgrade and fresh, relocated\ndevice-package consumption.\n"
     },
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 37,
-      "end_line": 37,
+      "start_line": 35,
+      "end_line": 35,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "paragraph",
-      "start_line": 38,
-      "end_line": 41,
+      "start_line": 36,
+      "end_line": 39,
       "raw": "Apple frameworks, Windows device/WinRT libraries and Linux libudev/D-Bus/ALSA\ndependency discovery move with their backends. Core retains standard threading,\ngeneric file/serial I/O, poll/wake, tasks/queries, FrameLoop and plugins. Public\ndevice headers use only Core's installed API, never its private sources.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 42,
-      "end_line": 42,
+      "start_line": 40,
+      "end_line": 40,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "paragraph",
-      "start_line": 43,
-      "end_line": 46,
+      "start_line": 41,
+      "end_line": 44,
       "raw": "The module has its own source/preprocessor architecture gate and regression\nfixtures, extracted from the existing proven Core policy. The scanner snapshot\nis unchanged; its local CMake target names and public-type fixtures are module\nspecific. Building from an installed Core does not require Core source/tools.\n"
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 47,
-      "end_line": 47,
+      "start_line": 45,
+      "end_line": 45,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 48,
-      "end_line": 50,
+      "start_line": 46,
+      "end_line": 48,
       "raw": "Current support boundaries are preserved: iOS has no generic raw USB/HID host\nAPI, Android/WASM hardware host bridges are not implemented, and software tests\nare not physical-device or every-OS execution proof.\n"
     }
   ],
@@ -204,21 +204,21 @@
     "directive_candidates": [
       {
         "block_id": "b000011",
-        "line": 27,
+        "line": 25,
         "text": "Do not combine this package with a pre-extraction Core that still exports device",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000011",
-        "line": 28,
+        "line": 26,
         "text": "symbols. Existing hardware consumers must rebuild and relink. Generic Core APIs",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000015",
-        "line": 41,
+        "line": 39,
         "text": "device headers use only Core's installed API, never its private sources.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -234,33 +234,7 @@
         "line": 5
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000009",
-        "columns": [
-          "Former Core file family",
-          "New location"
-        ],
-        "rows": [
-          [
-            "`src/IO/Hardware*`",
-            "`iiDeviceMultimedia/src/IO/Hardware*`"
-          ],
-          [
-            "`src/IO/Protocols.h/.cpp`",
-            "`iiDeviceMultimedia/src/IO/Protocols.h/.cpp`"
-          ],
-          [
-            "Hardware, state and protocol tests",
-            "`iiDeviceMultimedia/tests/`"
-          ],
-          [
-            "Hardware example and contract",
-            "`iiDeviceMultimedia/examples/` and `docs/`"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",
