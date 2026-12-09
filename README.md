@@ -74,8 +74,11 @@ bridges are unsupported. Protocols and bounded dispatch remain portable. See the
 SPDX-License-Identifier: Apache-2.0
 
 The original code and documentation in this repository are licensed under the
-[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
+[Apache License, Version 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
 weights retain their respective licenses.
+
+The copyright notice and attribution are in [NOTICE](NOTICE).
+The Korean license guide is [docs/License.md](docs/License.md).
 
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
@@ -85,3 +88,10 @@ weights retain their respective licenses.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 22:31 KST · Apache-2.0 고지와 제품 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T22:31:16+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리

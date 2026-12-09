@@ -13,15 +13,15 @@
     {
       "document_id": "urn:iisacc:document:b4893d3068b31d0a488cb152bc72ba027efb3c657fbc91317a5dc0e1d111dad3",
       "source": "AGENT.md",
-      "agent_json": "docs/Entrypoints/AGENT.agent.json",
-      "source_sha256": "6ba88add777b95adeb2109094974af338270e6214f752ca9b80323e5be0593b9",
+      "agent_json": "docs/entrypoints/AGENT.agent.json",
+      "source_sha256": "0ed35db2cf03bd4ba17fe0b4c355bb81eb0dc83a0ea9ec1f365cfef64a814639",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:b45df40b3c523912f4174ddb3b01f0b0eaee076ec651ed95a6ab852c572475ee",
       "source": "README.md",
-      "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "a689239b600a280c53d51e1be028883b52b6b573c596a17751393f6bdeec8ea4",
+      "agent_json": "docs/entrypoints/README.agent.json",
+      "source_sha256": "0e0e4c6acc35d2b0cf8dc1504bcd1f977a1f8f34cf003064ae35995d78387463",
       "role": "overview"
     },
     {
@@ -35,7 +35,7 @@
       "document_id": "urn:iisacc:document:1a654a8f14fccaa2f42ba25ab1d5c5dbeb443b9334d556daf4bd3d6a390101f2",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "98a6387c036467e678317281e58153f032964f86e8e43abbec82b34cf9c506fe",
+      "source_sha256": "0329d291639f018fb31f0ce29152d37f2db13313a4533a904f1cd1da0e3b41c2",
       "role": "overview"
     },
     {
@@ -86,6 +86,13 @@
       "agent_json": "docs/validation.agent.json",
       "source_sha256": "360c2334443b8bbf6a4918aa799ba57489bc66b3ff4402f05db9c8a43e18e05c",
       "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:b6f546583c2d6afbf62ce015ebece7540c084bb7dabc83593166ad356f669c36",
+      "source": "docs/License.md",
+      "agent_json": "docs/License.agent.json",
+      "source_sha256": "a5f333bb9ad7591d4853e6a0f284f7f9948f5b9f79e316ba4a7ac43e083e51c1",
+      "role": "guide"
     }
   ],
   "layout": {
@@ -96,7 +103,7 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

@@ -30,6 +30,12 @@ Apple notification pump owns a joined standard thread, and native BLE callback
 retirement must not depend on a Core TaskScope.
 README.md is English. Do not disturb active apps, unrelated changes or hardware.
 
+## 라이선스
+
+이 저장소의 iiDeviceMultimedia는 iiSDK 모듈이며 Apache License 2.0이다. 자사 코드, 문서, 도구, 테스트가 포함된다. 저작권 표시는 `Copyright (c) 2026 iisacc`이고 고지는 루트 `NOTICE`에 있다. 사람용 한국어 설명은 [docs/License.md](docs/License.md)이다.
+
+제3자와 벤더 코드는 원래 라이선스를 유지한다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.
+
 <!-- workspace-docs:agent:start -->
 ## 문서 구조와 에이전트 탐색
 
@@ -44,6 +50,14 @@ README.md is English. Do not disturb active apps, unrelated changes or hardware.
 Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 같다.
 
 ```sh
-python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiDeviceMultimedia
+python3 -B ../../Docs/SyncAgentDocuments.py SDK/iiDeviceMultimedia
+python3 -B ../../Docs/SyncAgentDocuments.py --check SDK/iiDeviceMultimedia
 ```
 <!-- workspace-docs:agent:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 22:31 KST · Apache-2.0 고지와 제품 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T22:31:16+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리
