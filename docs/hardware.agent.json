@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/hardware.md",
-    "sha256": "7e9d0cf30c299060c7de8317d413f82c13ec383af8c18032aa6ace21bf8135a2",
-    "bytes": 16394,
-    "line_count": 106,
+    "sha256": "732a68d52a499c11777840b96378dd7e961b234561f621a513757136ee94e045",
+    "bytes": 16571,
+    "line_count": 104,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -170,95 +170,78 @@
     },
     {
       "id": "b000021",
-      "kind": "table",
       "start_line": 28,
-      "end_line": 34,
-      "raw": "| Platform | USB/HID and topology | Bluetooth LE | Audio | MIDI |\n|---|---|---|---|---|\n| macOS | IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications | CoreBluetooth central, asynchronous service/characteristic discovery | AudioQueue float32, CoreAudio device IDs and device-change notifications | CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination |\n| Linux | libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls | BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications | ALSA PCM nonblocking read/write, udev sound topology | ALSA UMP sequencer, announcements and virtual ports |\n| Windows | SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports | C++/WinRT BLE advertisement watcher and GATT | WASAPI shared-mode float32, MMDevice IDs and device watcher | `Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports |\n| iOS | Generic USB host and raw HID APIs unavailable | CoreBluetooth | AudioQueue on the default session route; route-change notifications | CoreMIDI UMP and virtual endpoints |\n| Android / WASM | No Hardware device-family backend in this version | unsupported | unsupported | unsupported |\n",
-      "columns": [
-        "Platform",
-        "USB/HID and topology",
-        "Bluetooth LE",
-        "Audio",
-        "MIDI"
-      ],
-      "rows": [
-        [
-          "macOS",
-          "IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications",
-          "CoreBluetooth central, asynchronous service/characteristic discovery",
-          "AudioQueue float32, CoreAudio device IDs and device-change notifications",
-          "CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination"
-        ],
-        [
-          "Linux",
-          "libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls",
-          "BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications",
-          "ALSA PCM nonblocking read/write, udev sound topology",
-          "ALSA UMP sequencer, announcements and virtual ports"
-        ],
-        [
-          "Windows",
-          "SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports",
-          "C++/WinRT BLE advertisement watcher and GATT",
-          "WASAPI shared-mode float32, MMDevice IDs and device watcher",
-          "`Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports"
-        ],
-        [
-          "iOS",
-          "Generic USB host and raw HID APIs unavailable",
-          "CoreBluetooth",
-          "AudioQueue on the default session route; route-change notifications",
-          "CoreMIDI UMP and virtual endpoints"
-        ],
-        [
-          "Android / WASM",
-          "No Hardware device-family backend in this version",
-          "unsupported",
-          "unsupported",
-          "unsupported"
-        ]
+      "end_line": 32,
+      "raw": "- Platform: macOS; USB/HID and topology: IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications; Bluetooth LE: CoreBluetooth central, asynchronous service/characteristic discovery; Audio: AudioQueue float32, CoreAudio device IDs and device-change notifications; MIDI: CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination\n- Platform: Linux; USB/HID and topology: libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls; Bluetooth LE: BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications; Audio: ALSA PCM nonblocking read/write, udev sound topology; MIDI: ALSA UMP sequencer, announcements and virtual ports\n- Platform: Windows; USB/HID and topology: SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports; Bluetooth LE: C++/WinRT BLE advertisement watcher and GATT; Audio: WASAPI shared-mode float32, MMDevice IDs and device watcher; MIDI: `Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports\n- Platform: iOS; USB/HID and topology: Generic USB host and raw HID APIs unavailable; Bluetooth LE: CoreBluetooth; Audio: AudioQueue on the default session route; route-change notifications; MIDI: CoreMIDI UMP and virtual endpoints\n- Platform: Android / WASM; USB/HID and topology: No Hardware device-family backend in this version; Bluetooth LE: unsupported; Audio: unsupported; MIDI: unsupported\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Platform: macOS; USB/HID and topology: IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications; Bluetooth LE: CoreBluetooth central, asynchronous service/characteristic discovery; Audio: AudioQueue float32, CoreAudio device IDs and device-change notifications; MIDI: CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: Linux; USB/HID and topology: libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls; Bluetooth LE: BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications; Audio: ALSA PCM nonblocking read/write, udev sound topology; MIDI: ALSA UMP sequencer, announcements and virtual ports",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: Windows; USB/HID and topology: SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports; Bluetooth LE: C++/WinRT BLE advertisement watcher and GATT; Audio: WASAPI shared-mode float32, MMDevice IDs and device watcher; MIDI: `Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: iOS; USB/HID and topology: Generic USB host and raw HID APIs unavailable; Bluetooth LE: CoreBluetooth; Audio: AudioQueue on the default session route; route-change notifications; MIDI: CoreMIDI UMP and virtual endpoints",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Platform: Android / WASM; USB/HID and topology: No Hardware device-family backend in this version; Bluetooth LE: unsupported; Audio: unsupported; MIDI: unsupported",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000022",
+      "kind": "blank",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "\n"
+    },
+    {
+      "id": "b000023",
+      "kind": "paragraph",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "The Android/WASM limitation applies to `Hardware`; Core Channel file/serial I/O remains a separate optional contract. Protocol parsers and bounded dispatch state are portable and build on these targets. A browser WebUSB/WebHID/WebBluetooth/WebAudio/WebMIDI permission bridge and Android USB/Bluetooth/AAudio/AMidi host integration have not been implemented. An unsupported operation returns `ErrorCode::unsupported` rather than simulated device data.\n"
+    },
+    {
+      "id": "b000024",
       "kind": "blank",
       "start_line": 35,
       "end_line": 35,
       "raw": "\n"
     },
     {
-      "id": "b000023",
+      "id": "b000025",
       "kind": "paragraph",
       "start_line": 36,
       "end_line": 36,
-      "raw": "The Android/WASM limitation applies to `Hardware`; Core Channel file/serial I/O remains a separate optional contract. Protocol parsers and bounded dispatch state are portable and build on these targets. A browser WebUSB/WebHID/WebBluetooth/WebAudio/WebMIDI permission bridge and Android USB/Bluetooth/AAudio/AMidi host integration have not been implemented. An unsupported operation returns `ErrorCode::unsupported` rather than simulated device data.\n"
+      "raw": "`hardware_capabilities()` reports compiled API support, not the presence of a controller, service, driver or permission. Enumeration may return an empty list or an availability error. IDs are OS-local endpoint identities and must not be assumed portable across computers. BLE discovery additions are radio observations; disappearance from scan results does not prove physical unplugging. Connection loss is a separate event. `watch(bluetooth)` is invalid: start a scan with explicit service UUID filters instead.\n"
     },
     {
-      "id": "b000024",
+      "id": "b000026",
       "kind": "blank",
       "start_line": 37,
       "end_line": 37,
       "raw": "\n"
     },
     {
-      "id": "b000025",
-      "kind": "paragraph",
-      "start_line": 38,
-      "end_line": 38,
-      "raw": "`hardware_capabilities()` reports compiled API support, not the presence of a controller, service, driver or permission. Enumeration may return an empty list or an availability error. IDs are OS-local endpoint identities and must not be assumed portable across computers. BLE discovery additions are radio observations; disappearance from scan results does not prove physical unplugging. Connection loss is a separate event. `watch(bluetooth)` is invalid: start a scan with explicit service UUID filters instead.\n"
-    },
-    {
-      "id": "b000026",
-      "kind": "blank",
-      "start_line": 39,
-      "end_line": 39,
-      "raw": "\n"
-    },
-    {
       "id": "b000027",
       "kind": "heading",
-      "start_line": 40,
-      "end_line": 40,
+      "start_line": 38,
+      "end_line": 38,
       "raw": "### Build and host requirements\n",
       "level": 3,
       "title": "Build and host requirements"
@@ -266,71 +249,71 @@
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 41,
-      "end_line": 41,
+      "start_line": 39,
+      "end_line": 39,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "paragraph",
-      "start_line": 42,
-      "end_line": 42,
+      "start_line": 40,
+      "end_line": 40,
       "raw": "Linux requires development/runtime libudev, libdbus-1 and ALSA **1.2.10 or later**. UMP sequencer support requires a compatible kernel (introduced in Linux 6.5); see [kernel MIDI 2.0 documentation](https://docs.kernel.org/sound/designs/midi-2.0.html). The installed CMake package propagates these dependencies for static consumers. Hardware access follows udev permissions and BlueZ D-Bus policy. HID ioctl sizes above 16,383 bytes are rejected to avoid encoding size overflow.\n"
     },
     {
       "id": "b000030",
+      "kind": "blank",
+      "start_line": 41,
+      "end_line": 41,
+      "raw": "\n"
+    },
+    {
+      "id": "b000031",
+      "kind": "paragraph",
+      "start_line": 42,
+      "end_line": 42,
+      "raw": "Windows requires Windows SDK C++/WinRT headers. Native UMP is compiled when `winrt/Windows.Devices.Midi2.h` and its enumeration projections are available, and demands a running/available Windows MIDI Service through `MidiApi::EnsureServiceAvailable()`. Without these new SDK projections, the deployed `Windows.Devices.Midi` API supplies MIDI 1.0 input/output and DeviceWatcher hotplug. `hardware_capabilities().midi` remains true and `midi2` is false. MIDI 1.0 channel/system packets in group zero round-trip through the byte transport. Other groups, MIDI 2.0 packets and SysEx UMP segmentation are rejected rather than silently downconverted. The optional MIDI 2.0 path and the MIDI 1.0 path are explicit compiled capabilities; neither uses WinMM. The new in-box API rollout has platform/version requirements; availability must be verified on the target machine. See the [official SDK overview](https://microsoft.github.io/MIDI/sdk-overview/) and [current Microsoft C++ sample](https://github.com/microsoft/MIDI/blob/main/samples/cpp-winrt/static-enum-endpoints/main_static_enum_endpoints.cpp). Windows virtual MIDI creation is unsupported in this version.\n"
+    },
+    {
+      "id": "b000032",
       "kind": "blank",
       "start_line": 43,
       "end_line": 43,
       "raw": "\n"
     },
     {
-      "id": "b000031",
+      "id": "b000033",
       "kind": "paragraph",
       "start_line": 44,
       "end_line": 44,
-      "raw": "Windows requires Windows SDK C++/WinRT headers. Native UMP is compiled when `winrt/Windows.Devices.Midi2.h` and its enumeration projections are available, and demands a running/available Windows MIDI Service through `MidiApi::EnsureServiceAvailable()`. Without these new SDK projections, the deployed `Windows.Devices.Midi` API supplies MIDI 1.0 input/output and DeviceWatcher hotplug. `hardware_capabilities().midi` remains true and `midi2` is false. MIDI 1.0 channel/system packets in group zero round-trip through the byte transport. Other groups, MIDI 2.0 packets and SysEx UMP segmentation are rejected rather than silently downconverted. The optional MIDI 2.0 path and the MIDI 1.0 path are explicit compiled capabilities; neither uses WinMM. The new in-box API rollout has platform/version requirements; availability must be verified on the target machine. See the [official SDK overview](https://microsoft.github.io/MIDI/sdk-overview/) and [current Microsoft C++ sample](https://github.com/microsoft/MIDI/blob/main/samples/cpp-winrt/static-enum-endpoints/main_static_enum_endpoints.cpp). Windows virtual MIDI creation is unsupported in this version.\n"
+      "raw": "For WinUSB, the device must expose an interface bound to the WinUSB driver. Physical USB enumeration by itself does not imply that its returned physical device path supports `WinUsb_Initialize`. Set `HardwareOptions::usb_interface_guids` to the canonical GUIDs exposed by that driver's INF/descriptor; enumeration and hotplug then include those functional interface paths. This follows the [official WinUSB contract](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/using-winusb-api-to-communicate-with-a-usb-device). Windows provides HID parsed capabilities but no raw report-descriptor retrieval through HidD, so `hid_descriptor` is unsupported there; supplied descriptors still work with the common parser. Feature/input reads and feature/output writes are supported, subject to native driver permissions.\n"
     },
     {
-      "id": "b000032",
+      "id": "b000034",
       "kind": "blank",
       "start_line": 45,
       "end_line": 45,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000035",
       "kind": "paragraph",
       "start_line": 46,
       "end_line": 46,
-      "raw": "For WinUSB, the device must expose an interface bound to the WinUSB driver. Physical USB enumeration by itself does not imply that its returned physical device path supports `WinUsb_Initialize`. Set `HardwareOptions::usb_interface_guids` to the canonical GUIDs exposed by that driver's INF/descriptor; enumeration and hotplug then include those functional interface paths. This follows the [official WinUSB contract](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/using-winusb-api-to-communicate-with-a-usb-device). Windows provides HID parsed capabilities but no raw report-descriptor retrieval through HidD, so `hid_descriptor` is unsupported there; supplied descriptors still work with the common parser. Feature/input reads and feature/output writes are supported, subject to native driver permissions.\n"
+      "raw": "Apple hosts declare `NSBluetoothAlwaysUsageDescription` before scanning and `NSMicrophoneUsageDescription` before capture. Missing usage descriptions return `permission_denied` before starting the corresponding service. The host handles OS consent and applicable sandbox entitlements. macOS HID may require Input Monitoring permission. iOS hosts configure and activate their `AVAudioSession`; the SDK does not replace the application's category/route policy. No permissions are bypassed by enumeration or opening.\n"
     },
     {
-      "id": "b000034",
+      "id": "b000036",
       "kind": "blank",
       "start_line": 47,
       "end_line": 47,
       "raw": "\n"
     },
     {
-      "id": "b000035",
-      "kind": "paragraph",
-      "start_line": 48,
-      "end_line": 48,
-      "raw": "Apple hosts declare `NSBluetoothAlwaysUsageDescription` before scanning and `NSMicrophoneUsageDescription` before capture. Missing usage descriptions return `permission_denied` before starting the corresponding service. The host handles OS consent and applicable sandbox entitlements. macOS HID may require Input Monitoring permission. iOS hosts configure and activate their `AVAudioSession`; the SDK does not replace the application's category/route policy. No permissions are bypassed by enumeration or opening.\n"
-    },
-    {
-      "id": "b000036",
-      "kind": "blank",
-      "start_line": 49,
-      "end_line": 49,
-      "raw": "\n"
-    },
-    {
       "id": "b000037",
       "kind": "heading",
-      "start_line": 50,
-      "end_line": 50,
+      "start_line": 48,
+      "end_line": 48,
       "raw": "## Delivery, capacity and removal\n",
       "level": 2,
       "title": "Delivery, capacity and removal"
@@ -338,113 +321,113 @@
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 51,
-      "end_line": 51,
+      "start_line": 49,
+      "end_line": 49,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 52,
-      "end_line": 59,
+      "start_line": 50,
+      "end_line": 57,
       "raw": "Native callbacks copy/enqueue data. The host calls `poll()` to serialize native\ncollection with commands, then deliver at most `dispatch_batch` events on its\ncalling thread. Zero deliveries is a successful poll. The host owns cadence;\nno automatic timer slot, generic worker pool or implicit event loop is created.\nThe previous `dispatch_interval` scheduling option is removed. Core applications\ncan schedule the call from their own EventLoop timer as shown in\n[independence.md](independence.md). Reentrant/concurrent polling returns busy;\nhandler exceptions propagate after all active bookkeeping is retired.\n"
     },
     {
       "id": "b000040",
+      "kind": "blank",
+      "start_line": 58,
+      "end_line": 58,
+      "raw": "\n"
+    },
+    {
+      "id": "b000041",
+      "kind": "paragraph",
+      "start_line": 59,
+      "end_line": 59,
+      "raw": "`HardwareOptions` bounds queued events, active endpoints, total dynamic payload per event, dispatch batch. The default event/endpoint cap is 256 and per-event dynamic payload is 65,536 bytes, including bytes, PCM samples, UMP records and strings. Full/oversized events are dropped and counted in `HardwareStats::dropped`. Events admitted to the queue preserve FIFO order; topology events can also be dropped, so consumers reconcile with enumeration after overflow. BlueZ in-flight requests are bounded by the event cap. Returned enumeration vectors are snapshots and are not charged to the event queue.\n"
+    },
+    {
+      "id": "b000042",
       "kind": "blank",
       "start_line": 60,
       "end_line": 60,
       "raw": "\n"
     },
     {
-      "id": "b000041",
+      "id": "b000043",
       "kind": "paragraph",
       "start_line": 61,
       "end_line": 61,
-      "raw": "`HardwareOptions` bounds queued events, active endpoints, total dynamic payload per event, dispatch batch. The default event/endpoint cap is 256 and per-event dynamic payload is 65,536 bytes, including bytes, PCM samples, UMP records and strings. Full/oversized events are dropped and counted in `HardwareStats::dropped`. Events admitted to the queue preserve FIFO order; topology events can also be dropped, so consumers reconcile with enumeration after overflow. BlueZ in-flight requests are bounded by the event cap. Returned enumeration vectors are snapshots and are not charged to the event queue.\n"
+      "raw": "Apple native command/collector/destructor entry points and the private MIDI worker own autorelease pools, so command-line and C++ worker hosts do not leak temporary Foundation objects through a missing GUI pool. Apple audio callbacks use preallocated single-producer/single-consumer rings and AudioQueue buffers. They neither allocate nor lock to transfer samples. Overrun is reported from the collector; output starvation emits silence. Other native callback families may allocate bounded payload copies and use the queue mutex. The host poll dispatcher is separate from the audio realtime thread. Linux and Windows use nonblocking PCM pumps/available-buffer writes. ALSA buffer capacity/latency is negotiated by the OS; `queued_frames` is a requested capacity, not an exact guarantee on all drivers.\n"
     },
     {
-      "id": "b000042",
+      "id": "b000044",
       "kind": "blank",
       "start_line": 62,
       "end_line": 62,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000045",
       "kind": "paragraph",
       "start_line": 63,
       "end_line": 63,
-      "raw": "Apple native command/collector/destructor entry points and the private MIDI worker own autorelease pools, so command-line and C++ worker hosts do not leak temporary Foundation objects through a missing GUI pool. Apple audio callbacks use preallocated single-producer/single-consumer rings and AudioQueue buffers. They neither allocate nor lock to transfer samples. Overrun is reported from the collector; output starvation emits silence. Other native callback families may allocate bounded payload copies and use the queue mutex. The host poll dispatcher is separate from the audio realtime thread. Linux and Windows use nonblocking PCM pumps/available-buffer writes. ALSA buffer capacity/latency is negotiated by the OS; `queued_frames` is a requested capacity, not an exact guarantee on all drivers.\n"
+      "raw": "The pure parser `midi1_message` rejects group loss, invalid data bits, and MIDI 2.0 downconversion when converting UMP for a byte-only port. Commands are serialized per hub and return typed errors. USB controls have an explicit 1–60,000 ms deadline. Native control calls and some OS enumeration/GATT calls can block; submit them to a host worker when the host requires responsive GUI/game dispatch. Windows media/WinRT commands require a host-initialized MTA caller and return `busy` from an STA or an uninitialized thread. The host keeps COM initialized until it has closed all hubs and released their media references, and closes those references from an initialized MTA. The SDK does not initialize/uninitialize COM around an individual call while retaining references beyond it. Already-running native calls are not preempted by a host scheduler budget.\n"
     },
     {
-      "id": "b000044",
+      "id": "b000046",
       "kind": "blank",
       "start_line": 64,
       "end_line": 64,
       "raw": "\n"
     },
     {
-      "id": "b000045",
-      "kind": "paragraph",
-      "start_line": 65,
-      "end_line": 65,
-      "raw": "The pure parser `midi1_message` rejects group loss, invalid data bits, and MIDI 2.0 downconversion when converting UMP for a byte-only port. Commands are serialized per hub and return typed errors. USB controls have an explicit 1–60,000 ms deadline. Native control calls and some OS enumeration/GATT calls can block; submit them to a host worker when the host requires responsive GUI/game dispatch. Windows media/WinRT commands require a host-initialized MTA caller and return `busy` from an STA or an uninitialized thread. The host keeps COM initialized until it has closed all hubs and released their media references, and closes those references from an initialized MTA. The SDK does not initialize/uninitialize COM around an individual call while retaining references beyond it. Already-running native calls are not preempted by a host scheduler budget.\n"
-    },
-    {
-      "id": "b000046",
-      "kind": "blank",
-      "start_line": 66,
-      "end_line": 66,
-      "raw": "\n"
-    },
-    {
       "id": "b000047",
       "kind": "paragraph",
-      "start_line": 67,
-      "end_line": 78,
+      "start_line": 65,
+      "end_line": 76,
       "raw": "`close(endpoint)` succeeds only between active polls; otherwise it returns\nbusy without modifying the endpoint. Successful close releases native resources,\ndrops stale endpoint events and returns quota. Own-callback hub close returns\nbusy without stopping admission. Foreign hub close during active polling stops\nnew commands/events/polls and returns busy without waiting on another dispatcher.\nAfter the current handler and external driver retire, the owner retries close;\nremaining queued handlers are suppressed. Successful close joins native work and\nretires queued data/handler captures outside locks before returning. Repeated\nsuccessful close is idempotent; overlapping cleanup returns busy. See\n[independence.md](independence.md) for the complete lifetime contract. Destroying\na hub from its handler, while close is busy, or while another caller still uses\nit violates object lifetime and terminates.\n"
     },
     {
       "id": "b000048",
+      "kind": "blank",
+      "start_line": 77,
+      "end_line": 77,
+      "raw": "\n"
+    },
+    {
+      "id": "b000049",
+      "kind": "paragraph",
+      "start_line": 78,
+      "end_line": 78,
+      "raw": "OS disconnect/stop commands can complete asynchronously (notably BLE); a successful local close proves the SDK has released its own endpoint and dispatch state, not that a remote peripheral has already observed the disconnect. CoreMIDI topology notifications use a private CFRunLoop on an owned `std::thread`, shared by active MIDI hubs and stopped/joined when the last hub closes. This allows headless host execution without pumping a GUI run loop. CoreMIDI may retain its original process notification context after all clients close, so watched MIDI topology also reconciles native enumeration every 100 ms. Notifications trigger an earlier scan; periodic reconciliation preserves addition/removal after complete pump recreation. Timing still depends on host pumping and native call duration. A host that initialized CoreMIDI earlier must keep its own original native notification run loop alive. Removing a MIDI virtual endpoint removes it from OS enumeration. Shared OS devices, pairing records, external storage and process allocator pages are not owned by this hub. Memory wiping and immediate RSS reduction are not removal guarantees.\n"
+    },
+    {
+      "id": "b000050",
       "kind": "blank",
       "start_line": 79,
       "end_line": 79,
       "raw": "\n"
     },
     {
-      "id": "b000049",
-      "kind": "paragraph",
-      "start_line": 80,
-      "end_line": 80,
-      "raw": "OS disconnect/stop commands can complete asynchronously (notably BLE); a successful local close proves the SDK has released its own endpoint and dispatch state, not that a remote peripheral has already observed the disconnect. CoreMIDI topology notifications use a private CFRunLoop on an owned `std::thread`, shared by active MIDI hubs and stopped/joined when the last hub closes. This allows headless host execution without pumping a GUI run loop. CoreMIDI may retain its original process notification context after all clients close, so watched MIDI topology also reconciles native enumeration every 100 ms. Notifications trigger an earlier scan; periodic reconciliation preserves addition/removal after complete pump recreation. Timing still depends on host pumping and native call duration. A host that initialized CoreMIDI earlier must keep its own original native notification run loop alive. Removing a MIDI virtual endpoint removes it from OS enumeration. Shared OS devices, pairing records, external storage and process allocator pages are not owned by this hub. Memory wiping and immediate RSS reduction are not removal guarantees.\n"
-    },
-    {
-      "id": "b000050",
-      "kind": "blank",
-      "start_line": 81,
-      "end_line": 81,
-      "raw": "\n"
-    },
-    {
       "id": "b000051",
       "kind": "paragraph",
-      "start_line": 82,
-      "end_line": 85,
+      "start_line": 80,
+      "end_line": 83,
       "raw": "CoreMIDI 실행 루프는 반복적인 시간 제한 대신 시스템 알림을 기다린다. 마지막\n소유자가 닫히면 신호를 보존하는 실행 루프 소스로 대기를 깨우고 스레드가\n종료될 때까지 기다린다. 이는 위에서 설명한 토폴로지 알림 누락 복구 주기와는\n별개이다.\n"
     },
     {
       "id": "b000052",
       "kind": "blank",
-      "start_line": 86,
-      "end_line": 86,
+      "start_line": 84,
+      "end_line": 84,
       "raw": "\n"
     },
     {
       "id": "b000053",
       "kind": "heading",
-      "start_line": 87,
-      "end_line": 87,
+      "start_line": 85,
+      "end_line": 85,
       "raw": "## Usage and verification\n",
       "level": 2,
       "title": "Usage and verification"
@@ -452,15 +435,15 @@
     {
       "id": "b000054",
       "kind": "blank",
-      "start_line": 88,
-      "end_line": 88,
+      "start_line": 86,
+      "end_line": 86,
       "raw": "\n"
     },
     {
       "id": "b000055",
       "kind": "fenced_code",
-      "start_line": 89,
-      "end_line": 102,
+      "start_line": 87,
+      "end_line": 100,
       "raw": "```cpp\n#include <iiDeviceMultimedia/IO/Hardware.h>\nii::device::Hardware hardware( [](ii::device::HardwareEvent event) {\n    if (!event.midi.empty()) {\n        auto note = ii::device::protocol::note(event.midi.front());\n        if (note) { /* consume only the required fields */ }\n    }\n});\nauto inputs = hardware.enumerate(ii::device::DeviceKind::midi_input);\nif (inputs && !inputs->empty()) {\n    auto endpoint = hardware.open_midi(inputs->front().id);\n    // Pump hardware.poll(), then close the endpoint between polls.\n}\n```\n",
       "language": "cpp",
       "code": "#include <iiDeviceMultimedia/IO/Hardware.h>\nii::device::Hardware hardware( [](ii::device::HardwareEvent event) {\n    if (!event.midi.empty()) {\n        auto note = ii::device::protocol::note(event.midi.front());\n        if (note) { /* consume only the required fields */ }\n    }\n});\nauto inputs = hardware.enumerate(ii::device::DeviceKind::midi_input);\nif (inputs && !inputs->empty()) {\n    auto endpoint = hardware.open_midi(inputs->front().id);\n    // Pump hardware.poll(), then close the endpoint between polls.\n}\n",
@@ -469,29 +452,29 @@
     {
       "id": "b000056",
       "kind": "blank",
-      "start_line": 103,
-      "end_line": 103,
+      "start_line": 101,
+      "end_line": 101,
       "raw": "\n"
     },
     {
       "id": "b000057",
       "kind": "paragraph",
-      "start_line": 104,
-      "end_line": 104,
+      "start_line": 102,
+      "end_line": 102,
       "raw": "`examples/hardware.cpp` performs read-only inventory without starting a scan or microphone. `tests/protocols.cpp` covers binary formats and malformed input. `tests/hardware_state.cpp` covers combined payload/capacity, stale callbacks, active-delivery quiescence, quota reuse and concurrent audio-ring order. `tests/hardware.cpp` checks public validation and available native enumeration; on macOS it creates a CoreMIDI destination, observes addition, sends MIDI 2.0 UMP through the OS, receives it through host polling, observes removal, and repeatedly reuses endpoint capacity. The test also closes every MIDI hub, recreates the native notification pump, receives another OS-routed message, and checks addition/removal again. Installed consumers repeat public protocol/hardware contracts. Source/build, native execution, cross-compilation and physical-device evidence are recorded separately in [validation.md](validation.md).\n"
     },
     {
       "id": "b000058",
       "kind": "blank",
-      "start_line": 105,
-      "end_line": 105,
+      "start_line": 103,
+      "end_line": 103,
       "raw": "\n"
     },
     {
       "id": "b000059",
       "kind": "paragraph",
-      "start_line": 106,
-      "end_line": 106,
+      "start_line": 104,
+      "end_line": 104,
       "raw": "The inventory example is excluded from the default build. Configure with `-DIIDEVICEMULTIMEDIA_BUILD_EXAMPLES=ON` to build it explicitly; registered tests remain controlled by `BUILD_TESTING`. The example target policy is checked for Ninja and Makefile generators.\n"
     }
   ],
@@ -526,7 +509,7 @@
       "level": 3,
       "title": "Build and host requirements",
       "anchor": "build-and-host-requirements",
-      "start_line": 40
+      "start_line": 38
     },
     {
       "block_id": "b000037",
@@ -534,7 +517,7 @@
       "level": 2,
       "title": "Delivery, capacity and removal",
       "anchor": "delivery-capacity-and-removal",
-      "start_line": 50
+      "start_line": 48
     },
     {
       "block_id": "b000053",
@@ -542,7 +525,7 @@
       "level": 2,
       "title": "Usage and verification",
       "anchor": "usage-and-verification",
-      "start_line": 87
+      "start_line": 85
     }
   ],
   "indexes": {
@@ -556,35 +539,35 @@
       },
       {
         "block_id": "b000025",
-        "line": 38,
+        "line": 36,
         "text": "`hardware_capabilities()` reports compiled API support, not the presence of a controller, service, driver or permission. Enumeration may return an empty list or an availability error. IDs are OS-local endpoint identities and must not be assumed portable across computers. BLE discovery additions are radio observations; disappearance from scan results does not prove physical unplugging. Connection loss is a separate event. `watch(bluetooth)` is invalid: start a scan with explicit service UUID filters instead.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000031",
-        "line": 44,
+        "line": 42,
         "text": "Windows requires Windows SDK C++/WinRT headers. Native UMP is compiled when `winrt/Windows.Devices.Midi2.h` and its enumeration projections are available, and demands a running/available Windows MIDI Service through `MidiApi::EnsureServiceAvailable()`. Without these new SDK projections, the deployed `Windows.Devices.Midi` API supplies MIDI 1.0 input/output and DeviceWatcher hotplug. `hardware_capabilities().midi` remains true and `midi2` is false. MIDI 1.0 channel/system packets in group zero round-trip through the byte transport. Other groups, MIDI 2.0 packets and SysEx UMP segmentation are rejected rather than silently downconverted. The optional MIDI 2.0 path and the MIDI 1.0 path are explicit compiled capabilities; neither uses WinMM. The new in-box API rollout has platform/version requirements; availability must be verified on the target machine. See the [official SDK overview](https://microsoft.github.io/MIDI/sdk-overview/) and [current Microsoft C++ sample](https://github.com/microsoft/MIDI/blob/main/samples/cpp-winrt/static-enum-endpoints/main_static_enum_endpoints.cpp). Windows virtual MIDI creation is unsupported in this version.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000033",
-        "line": 46,
+        "line": 44,
         "text": "For WinUSB, the device must expose an interface bound to the WinUSB driver. Physical USB enumeration by itself does not imply that its returned physical device path supports `WinUsb_Initialize`. Set `HardwareOptions::usb_interface_guids` to the canonical GUIDs exposed by that driver's INF/descriptor; enumeration and hotplug then include those functional interface paths. This follows the [official WinUSB contract](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/using-winusb-api-to-communicate-with-a-usb-device). Windows provides HID parsed capabilities but no raw report-descriptor retrieval through HidD, so `hid_descriptor` is unsupported there; supplied descriptors still work with the common parser. Feature/input reads and feature/output writes are supported, subject to native driver permissions.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000043",
-        "line": 63,
+        "line": 61,
         "text": "Apple native command/collector/destructor entry points and the private MIDI worker own autorelease pools, so command-line and C++ worker hosts do not leak temporary Foundation objects through a missing GUI pool. Apple audio callbacks use preallocated single-producer/single-consumer rings and AudioQueue buffers. They neither allocate nor lock to transfer samples. Overrun is reported from the collector; output starvation emits silence. Other native callback families may allocate bounded payload copies and use the queue mutex. The host poll dispatcher is separate from the audio realtime thread. Linux and Windows use nonblocking PCM pumps/available-buffer writes. ALSA buffer capacity/latency is negotiated by the OS; `queued_frames` is a requested capacity, not an exact guarantee on all drivers.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000049",
-        "line": 80,
+        "line": 78,
         "text": "OS disconnect/stop commands can complete asynchronously (notably BLE); a successful local close proves the SDK has released its own endpoint and dispatch state, not that a remote peripheral has already observed the disconnect. CoreMIDI topology notifications use a private CFRunLoop on an owned `std::thread`, shared by active MIDI hubs and stopped/joined when the last hub closes. This allows headless host execution without pumping a GUI run loop. CoreMIDI may retain its original process notification context after all clients close, so watched MIDI topology also reconciles native enumeration every 100 ms. Notifications trigger an earlier scan; periodic reconciliation preserves addition/removal after complete pump recreation. Timing still depends on host pumping and native call duration. A host that initialized CoreMIDI earlier must keep its own original native notification run loop alive. Removing a MIDI virtual endpoint removes it from OS enumeration. Shared OS devices, pairing records, external storage and process allocator pages are not owned by this hub. Memory wiping and immediate RSS reduction are not removal guarantees.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -646,100 +629,52 @@
         "label": "kernel MIDI 2.0 documentation",
         "target": "https://docs.kernel.org/sound/designs/midi-2.0.html",
         "kind": "external",
-        "line": 42
+        "line": 40
       },
       {
         "block_id": "b000031",
         "label": "official SDK overview",
         "target": "https://microsoft.github.io/MIDI/sdk-overview/",
         "kind": "external",
-        "line": 44
+        "line": 42
       },
       {
         "block_id": "b000031",
         "label": "current Microsoft C++ sample",
         "target": "https://github.com/microsoft/MIDI/blob/main/samples/cpp-winrt/static-enum-endpoints/main_static_enum_endpoints.cpp",
         "kind": "external",
-        "line": 44
+        "line": 42
       },
       {
         "block_id": "b000033",
         "label": "official WinUSB contract",
         "target": "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/using-winusb-api-to-communicate-with-a-usb-device",
         "kind": "external",
-        "line": 46
+        "line": 44
       },
       {
         "block_id": "b000039",
         "label": "independence.md",
         "target": "independence.md",
         "kind": "relative",
-        "line": 58
+        "line": 56
       },
       {
         "block_id": "b000047",
         "label": "independence.md",
         "target": "independence.md",
         "kind": "relative",
-        "line": 76
+        "line": 74
       },
       {
         "block_id": "b000057",
         "label": "validation.md",
         "target": "validation.md",
         "kind": "relative",
-        "line": 104
+        "line": 102
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000021",
-        "columns": [
-          "Platform",
-          "USB/HID and topology",
-          "Bluetooth LE",
-          "Audio",
-          "MIDI"
-        ],
-        "rows": [
-          [
-            "macOS",
-            "IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications",
-            "CoreBluetooth central, asynchronous service/characteristic discovery",
-            "AudioQueue float32, CoreAudio device IDs and device-change notifications",
-            "CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination"
-          ],
-          [
-            "Linux",
-            "libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls",
-            "BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications",
-            "ALSA PCM nonblocking read/write, udev sound topology",
-            "ALSA UMP sequencer, announcements and virtual ports"
-          ],
-          [
-            "Windows",
-            "SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports",
-            "C++/WinRT BLE advertisement watcher and GATT",
-            "WASAPI shared-mode float32, MMDevice IDs and device watcher",
-            "`Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports"
-          ],
-          [
-            "iOS",
-            "Generic USB host and raw HID APIs unavailable",
-            "CoreBluetooth",
-            "AudioQueue on the default session route; route-change notifications",
-            "CoreMIDI UMP and virtual endpoints"
-          ],
-          [
-            "Android / WASM",
-            "No Hardware device-family backend in this version",
-            "unsupported",
-            "unsupported",
-            "unsupported"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

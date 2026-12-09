@@ -14,11 +14,11 @@ class LicenseTextTests(unittest.TestCase):
         self.assertNotIn("MIT License", text)
         self.assertNotIn("Permission is hereby granted, free of charge", text)
 
-    def test_notice_names_iisacc_and_the_product_split(self):
+    def test_notice_names_iisacc_without_product_wide_policy(self):
         text = (ROOT / "NOTICE").read_text(encoding="utf-8")
         self.assertIn("Copyright (c) 2026 iisacc", text)
         self.assertIn("Apache License", text)
-        self.assertIn("AGPL-3.0-or-later", text)
+        self.assertNotIn("products under Product are licensed under the GNU Affero", text)
         self.assertIn("https://github.com/iisacc-Justmoong", text)
 
     def test_readme_spdx_and_korean_statement(self):
@@ -29,7 +29,7 @@ class LicenseTextTests(unittest.TestCase):
         korean = (ROOT / "docs" / "License.md").read_text(encoding="utf-8")
         self.assertIn("SPDX-License-Identifier: Apache-2.0", korean)
         self.assertIn("Apache License 2.0", korean)
-        self.assertIn("AGPL-3.0-or-later", korean)
+        self.assertNotIn("iisacc 제품은 GNU Affero", korean)
 
     def test_package_metadata_exports_spdx_and_installs_license(self):
         cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")

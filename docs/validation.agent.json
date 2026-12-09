@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/validation.md",
-    "sha256": "93e13cd873311601d7b779269bb333004fa35174991cd318132a24c782d78b62",
-    "bytes": 13992,
-    "line_count": 202,
+    "sha256": "360c2334443b8bbf6a4918aa799ba57489bc66b3ff4402f05db9c8a43e18e05c",
+    "bytes": 14633,
+    "line_count": 196,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -70,113 +70,108 @@
     },
     {
       "id": "b000007",
-      "kind": "table",
       "start_line": 11,
-      "end_line": 23,
-      "raw": "| Configuration | Result | Scope |\n| --- | --- | --- |\n| Device macOS arm64 Release/shared | 6/6 CTests | Independent package/source boundary, native hardware, state, protocols, new lifecycle and sealed-record policy |\n| Device Debug/static, ASan + UBSan | 6/6 CTests | C++/Objective-C++ instrumentation; C++ warnings as errors |\n| Device Debug/static, ThreadSanitizer | 6/6 CTests | Native MIDI thread/poll/close and state/audio-ring concurrency; no race report |\n| Core macOS Release/shared | 34/34 CTests | All retained runtime/frame/I/O/value regressions; no Core source implementation change |\n| Core-only installed consumer | 13/13 CTests | Device package lookup disabled; standalone Core import and runtime remain intact |\n| Relocated standalone device consumer | 3/3 CTests | Core package lookup disabled; no imported Core target, header or library required |\n| Device-first composed package consumer | 1/1 CTest | Explicitly imports both packages and compiles both header orders |\n| Core-first composed package consumer | 1/1 CTest | Reversed package order; same native integration contract |\n| WASM32 pthreads, Node 24 | 6/6 CTests | Portable protocols, polling/lifecycle/state and unsupported hardware; policy executes on host |\n| Windows x64 / Linux arm64 / Android arm64 | Device library, four functional tests, inventory example and three public headers cross-built | Native PE/ELF; no Core build target; no target execution |\n| iOS arm64 | Device static archive and Apple bridge cross-built | Mach-O IOS, minimum OS 15.0, SDK 27.0; no Core build target or device execution |\n",
-      "columns": [
-        "Configuration",
-        "Result",
-        "Scope"
-      ],
-      "rows": [
-        [
-          "Device macOS arm64 Release/shared",
-          "6/6 CTests",
-          "Independent package/source boundary, native hardware, state, protocols, new lifecycle and sealed-record policy"
-        ],
-        [
-          "Device Debug/static, ASan + UBSan",
-          "6/6 CTests",
-          "C++/Objective-C++ instrumentation; C++ warnings as errors"
-        ],
-        [
-          "Device Debug/static, ThreadSanitizer",
-          "6/6 CTests",
-          "Native MIDI thread/poll/close and state/audio-ring concurrency; no race report"
-        ],
-        [
-          "Core macOS Release/shared",
-          "34/34 CTests",
-          "All retained runtime/frame/I/O/value regressions; no Core source implementation change"
-        ],
-        [
-          "Core-only installed consumer",
-          "13/13 CTests",
-          "Device package lookup disabled; standalone Core import and runtime remain intact"
-        ],
-        [
-          "Relocated standalone device consumer",
-          "3/3 CTests",
-          "Core package lookup disabled; no imported Core target, header or library required"
-        ],
-        [
-          "Device-first composed package consumer",
-          "1/1 CTest",
-          "Explicitly imports both packages and compiles both header orders"
-        ],
-        [
-          "Core-first composed package consumer",
-          "1/1 CTest",
-          "Reversed package order; same native integration contract"
-        ],
-        [
-          "WASM32 pthreads, Node 24",
-          "6/6 CTests",
-          "Portable protocols, polling/lifecycle/state and unsupported hardware; policy executes on host"
-        ],
-        [
-          "Windows x64 / Linux arm64 / Android arm64",
-          "Device library, four functional tests, inventory example and three public headers cross-built",
-          "Native PE/ELF; no Core build target; no target execution"
-        ],
-        [
-          "iOS arm64",
-          "Device static archive and Apple bridge cross-built",
-          "Mach-O IOS, minimum OS 15.0, SDK 27.0; no Core build target or device execution"
-        ]
+      "end_line": 21,
+      "raw": "- Configuration: Device macOS arm64 Release/shared; Result: 6/6 CTests; Scope: Independent package/source boundary, native hardware, state, protocols, new lifecycle and sealed-record policy\n- Configuration: Device Debug/static, ASan + UBSan; Result: 6/6 CTests; Scope: C++/Objective-C++ instrumentation; C++ warnings as errors\n- Configuration: Device Debug/static, ThreadSanitizer; Result: 6/6 CTests; Scope: Native MIDI thread/poll/close and state/audio-ring concurrency; no race report\n- Configuration: Core macOS Release/shared; Result: 34/34 CTests; Scope: All retained runtime/frame/I/O/value regressions; no Core source implementation change\n- Configuration: Core-only installed consumer; Result: 13/13 CTests; Scope: Device package lookup disabled; standalone Core import and runtime remain intact\n- Configuration: Relocated standalone device consumer; Result: 3/3 CTests; Scope: Core package lookup disabled; no imported Core target, header or library required\n- Configuration: Device-first composed package consumer; Result: 1/1 CTest; Scope: Explicitly imports both packages and compiles both header orders\n- Configuration: Core-first composed package consumer; Result: 1/1 CTest; Scope: Reversed package order; same native integration contract\n- Configuration: WASM32 pthreads, Node 24; Result: 6/6 CTests; Scope: Portable protocols, polling/lifecycle/state and unsupported hardware; policy executes on host\n- Configuration: Windows x64 / Linux arm64 / Android arm64; Result: Device library, four functional tests, inventory example and three public headers cross-built; Scope: Native PE/ELF; no Core build target; no target execution\n- Configuration: iOS arm64; Result: Device static archive and Apple bridge cross-built; Scope: Mach-O IOS, minimum OS 15.0, SDK 27.0; no Core build target or device execution\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Configuration: Device macOS arm64 Release/shared; Result: 6/6 CTests; Scope: Independent package/source boundary, native hardware, state, protocols, new lifecycle and sealed-record policy",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Device Debug/static, ASan + UBSan; Result: 6/6 CTests; Scope: C++/Objective-C++ instrumentation; C++ warnings as errors",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Device Debug/static, ThreadSanitizer; Result: 6/6 CTests; Scope: Native MIDI thread/poll/close and state/audio-ring concurrency; no race report",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Core macOS Release/shared; Result: 34/34 CTests; Scope: All retained runtime/frame/I/O/value regressions; no Core source implementation change",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Core-only installed consumer; Result: 13/13 CTests; Scope: Device package lookup disabled; standalone Core import and runtime remain intact",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Relocated standalone device consumer; Result: 3/3 CTests; Scope: Core package lookup disabled; no imported Core target, header or library required",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Device-first composed package consumer; Result: 1/1 CTest; Scope: Explicitly imports both packages and compiles both header orders",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Core-first composed package consumer; Result: 1/1 CTest; Scope: Reversed package order; same native integration contract",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: WASM32 pthreads, Node 24; Result: 6/6 CTests; Scope: Portable protocols, polling/lifecycle/state and unsupported hardware; policy executes on host",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Windows x64 / Linux arm64 / Android arm64; Result: Device library, four functional tests, inventory example and three public headers cross-built; Scope: Native PE/ELF; no Core build target; no target execution",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: iOS arm64; Result: Device static archive and Apple bridge cross-built; Scope: Mach-O IOS, minimum OS 15.0, SDK 27.0; no Core build target or device execution",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 24,
-      "end_line": 24,
+      "start_line": 22,
+      "end_line": 22,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 25,
-      "end_line": 31,
+      "start_line": 23,
+      "end_line": 29,
       "raw": "Both composed consumers report `frames=7 polls=5 native_notes=1` in their recorded\nruns. The application-owned Core timer calls device poll, Core FrameLoop advances,\na device USB setup packet roundtrips through Core Channel file I/O, and native\nCoreMIDI virtual endpoints route one MIDI 2.0 note into the host callback. The\napplication cancels the timer and verifies driver-capture retirement before\nclosing devices. Core frames continue after device shutdown. Header-order probes\nprove device errors/results are distinct from Core's ii::io types.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 32,
-      "end_line": 32,
+      "start_line": 30,
+      "end_line": 30,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 33,
-      "end_line": 41,
+      "start_line": 31,
+      "end_line": 39,
       "raw": "The standalone native hardware test retains enumeration, output queue/silence,\nvirtual UMP topology, close/reopen and notification-pump coverage. It now also\nchecks recursive poll, own-callback hub/endpoint close, and a foreign close while\nthe user handler is held on another thread. The foreign close stops admission,\nreturns busy without waiting for that handler, and succeeds on owner retry.\nState tests retain payload limits, stale endpoints, FIFO, active-delivery quota\nand concurrent audio-ring order; new checks cover stopped admission and exception\naccounting/recovery. Lifecycle tests cover standalone validation, polling, typed\nclosed results, idempotence and reentrant capture retirement outside locks.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 42,
-      "end_line": 42,
+      "start_line": 40,
+      "end_line": 40,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "heading",
-      "start_line": 43,
-      "end_line": 43,
+      "start_line": 41,
+      "end_line": 41,
       "raw": "## Dependency and preservation evidence\n",
       "level": 2,
       "title": "Dependency and preservation evidence"
@@ -184,85 +179,85 @@
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 44,
-      "end_line": 44,
+      "start_line": 42,
+      "end_line": 42,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "paragraph",
-      "start_line": 45,
-      "end_line": 49,
+      "start_line": 43,
+      "end_line": 47,
       "raw": "The device dylib contains no Core imports or link dependency. Its owned symbols\nuse ii::device and ii::device::protocol. Core contains no reverse device link.\nThe standalone installed executable links only the device SDK; the composed\nexecutable explicitly links both. SDK-wide installer discovery reports no SDK\ndependencies for either project, with no edge between them.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 50,
-      "end_line": 50,
+      "start_line": 48,
+      "end_line": 48,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "paragraph",
-      "start_line": 51,
-      "end_line": 56,
+      "start_line": 49,
+      "end_line": 54,
       "raw": "The installed device prefix is relocated before consumer configuration. All\nthree public headers match source and the installed dylib matches the build\nbyte-for-byte. SOVERSION 0.2 distinguishes the new ABI from 0.1. No compatibility\nalias, shared SDK error header, optional Core adapter or embedded-Core option is\nused. Composition tests are a separate application project and are absent from\nthe device package's production dependency graph.\n"
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 57,
-      "end_line": 57,
+      "start_line": 55,
+      "end_line": 55,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 58,
-      "end_line": 63,
+      "start_line": 56,
+      "end_line": 61,
       "raw": "All 65 Core source implementation/header files and its build/package definitions\nmatch their pre-refactor hashes. Core remains 0.12.0. Protocol codec algorithms,\nLinux/portable backends and Apple ID parsing match the previous implementation\nafter namespace/include relocation. Device runtime coupling is replaced narrowly\nwith its host poll guard, a joined standard Apple MIDI notification thread and\nWindows BLE admission locking; no general runtime is copied into this module.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 64,
-      "end_line": 64,
+      "start_line": 62,
+      "end_line": 62,
       "raw": "\n"
     },
     {
       "id": "b000021",
       "kind": "paragraph",
-      "start_line": 65,
-      "end_line": 71,
+      "start_line": 63,
+      "end_line": 69,
       "raw": "The initial independence guard rejected the former Core dependency, and standalone\nlifecycle syntax compilation failed on its Core include before implementation.\nThose first-failure logs and the complete previous extraction state are preserved\nunder `build/independence-baseline/`. A Linux manifest check initially classified\nsysroot assets located under another checkout's build directory as an SDK API\ndependency; the guard now checks actual source/package references and target\nlink requirements separately from physical toolchain-directory names.\n"
     },
     {
       "id": "b000022",
+      "kind": "blank",
+      "start_line": 70,
+      "end_line": 70,
+      "raw": "\n"
+    },
+    {
+      "id": "b000023",
+      "kind": "paragraph",
+      "start_line": 71,
+      "end_line": 71,
+      "raw": "Machine-readable reports are retained at:\n"
+    },
+    {
+      "id": "b000024",
       "kind": "blank",
       "start_line": 72,
       "end_line": 72,
       "raw": "\n"
     },
     {
-      "id": "b000023",
-      "kind": "paragraph",
-      "start_line": 73,
-      "end_line": 73,
-      "raw": "Machine-readable reports are retained at:\n"
-    },
-    {
-      "id": "b000024",
-      "kind": "blank",
-      "start_line": 74,
-      "end_line": 74,
-      "raw": "\n"
-    },
-    {
       "id": "b000025",
       "kind": "list",
-      "start_line": 75,
-      "end_line": 85,
+      "start_line": 73,
+      "end_line": 83,
       "raw": "- `build/independence-verification.json`: final source/artifact hashes, test\n  results, namespace/linkage, platform formats and explicit limits.\n- `build/independence-linkage.json`: no cross-library dependency and standalone\n  versus explicitly composed imports.\n- `build/independence-native-tests.xml`.\n- `build/sanitize/build/independence-sanitizer-tests.xml`.\n- `build/tsan/build/independence-tsan-tests.xml`.\n- `build/independent-package/consumer/build/independence-installed-tests.xml`.\n- `build/independent-package/{device-first,core-first}/build/`: composed XML and\n  native observation logs.\n- `build/wasm-threads/build/independence-wasm-tests.xml`.\n",
       "items": [
         {
@@ -310,43 +305,43 @@
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 86,
-      "end_line": 86,
+      "start_line": 84,
+      "end_line": 84,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "paragraph",
-      "start_line": 87,
-      "end_line": 89,
+      "start_line": 85,
+      "end_line": 87,
       "raw": "Core-only installed consumption is recorded in Core's\n`build/device-package/core-consumer/build/` with device lookup disabled. Core's\nfull native output is `build/device-independence-core-tests.xml`.\n"
     },
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 90,
-      "end_line": 90,
+      "start_line": 88,
+      "end_line": 88,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "paragraph",
-      "start_line": 91,
-      "end_line": 96,
+      "start_line": 89,
+      "end_line": 94,
       "raw": "Verification installs remain inside Workspace; global ~/.local packages are\nunchanged. Physical USB/HID transfers, BLE peripherals, microphone capture,\naudible speaker output and Windows/Linux/Android/iOS runtime execution are not\nproved by this pass. Android/WASM hardware bridges and iOS generic raw USB/HID\nremain unsupported. The Windows SDK here compiles the MIDI 1.0 fallback; its\noptional Midi2 projection path is not covered by this cross-build.\n"
     },
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 97,
-      "end_line": 97,
+      "start_line": 95,
+      "end_line": 95,
       "raw": "\n"
     },
     {
       "id": "b000031",
       "kind": "heading",
-      "start_line": 98,
-      "end_line": 98,
+      "start_line": 96,
+      "end_line": 96,
       "raw": "## Historical 0.1.0 extraction validation — 2026-10-15\n",
       "level": 2,
       "title": "Historical 0.1.0 extraction validation — 2026-10-15"
@@ -354,29 +349,29 @@
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 99,
-      "end_line": 99,
+      "start_line": 97,
+      "end_line": 97,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "paragraph",
-      "start_line": 100,
-      "end_line": 103,
+      "start_line": 98,
+      "end_line": 101,
       "raw": "iiDeviceMultimedia 0.1.0 extracts the existing device/media implementation from\niiSDKCore 0.11.0 and depends on the device-free Core 0.12.0 package. Previous Core\ndevice validation remains historical evidence. The results below were executed\nafter extraction; no new physical-device coverage is implied by moving the code.\n"
     },
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 104,
-      "end_line": 104,
+      "start_line": 102,
+      "end_line": 102,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "heading",
-      "start_line": 105,
-      "end_line": 105,
+      "start_line": 103,
+      "end_line": 103,
       "raw": "## Regression and package checks\n",
       "level": 2,
       "title": "Regression and package checks"
@@ -384,109 +379,104 @@
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 106,
-      "end_line": 106,
+      "start_line": 104,
+      "end_line": 104,
       "raw": "\n"
     },
     {
       "id": "b000037",
-      "kind": "table",
-      "start_line": 107,
-      "end_line": 117,
-      "raw": "| Configuration | Result | Evidence boundary |\n| --- | --- | --- |\n| macOS arm64 Release, source Core dependency | 4/4 CTests | Hardware, bounded state, protocols and architecture policy; public headers and inventory example built |\n| macOS Debug/static, ASan + UBSan | 4/4 CTests | Core and device C++ instrumented; native Objective-C++ bridge instrumented; C++ warnings treated as errors |\n| Independent build against installed Core | 4/4 CTests | No Core source/tools required; imported Core supplies public include and link requirements |\n| Relocated installed device/Core consumer | 3/3 CTests | Public API, protocols, native hardware contracts and FrameLoop coexist across the package boundary |\n| Core-only native regression | 34/34 CTests | Retained runtime/value/I/O behavior, examples and device-boundary guard |\n| Core-only ASan + UBSan | 12/12 focused CTests | FrameLoop/example, Runtime, Query, Thread, shared payloads, realtime, I/O, cleanup, reuse and ownership boundary |\n| Relocated Core-only consumer | 13/13 CTests | Upgraded package imports no device target or PkgConfig; retained frame and I/O contracts |\n| Values-only installed consumer | 3/3 CTests | No runtime, Threads or device dependency imports |\n| Emscripten pthreads, Node 24 | 3/3 CTests | Portable protocol/state and explicit unsupported hardware contracts; no browser device bridge |\n",
-      "columns": [
-        "Configuration",
-        "Result",
-        "Evidence boundary"
-      ],
-      "rows": [
-        [
-          "macOS arm64 Release, source Core dependency",
-          "4/4 CTests",
-          "Hardware, bounded state, protocols and architecture policy; public headers and inventory example built"
-        ],
-        [
-          "macOS Debug/static, ASan + UBSan",
-          "4/4 CTests",
-          "Core and device C++ instrumented; native Objective-C++ bridge instrumented; C++ warnings treated as errors"
-        ],
-        [
-          "Independent build against installed Core",
-          "4/4 CTests",
-          "No Core source/tools required; imported Core supplies public include and link requirements"
-        ],
-        [
-          "Relocated installed device/Core consumer",
-          "3/3 CTests",
-          "Public API, protocols, native hardware contracts and FrameLoop coexist across the package boundary"
-        ],
-        [
-          "Core-only native regression",
-          "34/34 CTests",
-          "Retained runtime/value/I/O behavior, examples and device-boundary guard"
-        ],
-        [
-          "Core-only ASan + UBSan",
-          "12/12 focused CTests",
-          "FrameLoop/example, Runtime, Query, Thread, shared payloads, realtime, I/O, cleanup, reuse and ownership boundary"
-        ],
-        [
-          "Relocated Core-only consumer",
-          "13/13 CTests",
-          "Upgraded package imports no device target or PkgConfig; retained frame and I/O contracts"
-        ],
-        [
-          "Values-only installed consumer",
-          "3/3 CTests",
-          "No runtime, Threads or device dependency imports"
-        ],
-        [
-          "Emscripten pthreads, Node 24",
-          "3/3 CTests",
-          "Portable protocol/state and explicit unsupported hardware contracts; no browser device bridge"
-        ]
+      "start_line": 105,
+      "end_line": 113,
+      "raw": "- Configuration: macOS arm64 Release, source Core dependency; Result: 4/4 CTests; Evidence boundary: Hardware, bounded state, protocols and architecture policy; public headers and inventory example built\n- Configuration: macOS Debug/static, ASan + UBSan; Result: 4/4 CTests; Evidence boundary: Core and device C++ instrumented; native Objective-C++ bridge instrumented; C++ warnings treated as errors\n- Configuration: Independent build against installed Core; Result: 4/4 CTests; Evidence boundary: No Core source/tools required; imported Core supplies public include and link requirements\n- Configuration: Relocated installed device/Core consumer; Result: 3/3 CTests; Evidence boundary: Public API, protocols, native hardware contracts and FrameLoop coexist across the package boundary\n- Configuration: Core-only native regression; Result: 34/34 CTests; Evidence boundary: Retained runtime/value/I/O behavior, examples and device-boundary guard\n- Configuration: Core-only ASan + UBSan; Result: 12/12 focused CTests; Evidence boundary: FrameLoop/example, Runtime, Query, Thread, shared payloads, realtime, I/O, cleanup, reuse and ownership boundary\n- Configuration: Relocated Core-only consumer; Result: 13/13 CTests; Evidence boundary: Upgraded package imports no device target or PkgConfig; retained frame and I/O contracts\n- Configuration: Values-only installed consumer; Result: 3/3 CTests; Evidence boundary: No runtime, Threads or device dependency imports\n- Configuration: Emscripten pthreads, Node 24; Result: 3/3 CTests; Evidence boundary: Portable protocol/state and explicit unsupported hardware contracts; no browser device bridge\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Configuration: macOS arm64 Release, source Core dependency; Result: 4/4 CTests; Evidence boundary: Hardware, bounded state, protocols and architecture policy; public headers and inventory example built",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: macOS Debug/static, ASan + UBSan; Result: 4/4 CTests; Evidence boundary: Core and device C++ instrumented; native Objective-C++ bridge instrumented; C++ warnings treated as errors",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Independent build against installed Core; Result: 4/4 CTests; Evidence boundary: No Core source/tools required; imported Core supplies public include and link requirements",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Relocated installed device/Core consumer; Result: 3/3 CTests; Evidence boundary: Public API, protocols, native hardware contracts and FrameLoop coexist across the package boundary",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Core-only native regression; Result: 34/34 CTests; Evidence boundary: Retained runtime/value/I/O behavior, examples and device-boundary guard",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Core-only ASan + UBSan; Result: 12/12 focused CTests; Evidence boundary: FrameLoop/example, Runtime, Query, Thread, shared payloads, realtime, I/O, cleanup, reuse and ownership boundary",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Relocated Core-only consumer; Result: 13/13 CTests; Evidence boundary: Upgraded package imports no device target or PkgConfig; retained frame and I/O contracts",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Values-only installed consumer; Result: 3/3 CTests; Evidence boundary: No runtime, Threads or device dependency imports",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Configuration: Emscripten pthreads, Node 24; Result: 3/3 CTests; Evidence boundary: Portable protocol/state and explicit unsupported hardware contracts; no browser device bridge",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 118,
-      "end_line": 118,
+      "start_line": 114,
+      "end_line": 114,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 119,
-      "end_line": 126,
+      "start_line": 115,
+      "end_line": 122,
       "raw": "The native hardware suite performs available enumeration and validation. On this\nmacOS host it also exercises CoreMIDI virtual endpoint topology, OS-routed UMP\ndelivery, repeated close/reopen and the headless notification pump. It checks\nnative output queue setup and float32 silence writes where an output is present.\nBLE scanning and microphone capture are not exercised. It does not prove physical\nspeaker playback, physical USB/HID transfers or BLE peripheral communication.\nApple missing-autorelease-pool diagnostics stay\nenabled for the hardware CTest.\n"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 127,
-      "end_line": 127,
+      "start_line": 123,
+      "end_line": 123,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "paragraph",
-      "start_line": 128,
-      "end_line": 131,
+      "start_line": 124,
+      "end_line": 127,
       "raw": "The first sanitizer run passed all three functional suites but reached the\nunchanged 60-second architecture-test timeout while cross-builds were running.\nThe first XML report is retained. A subsequent unchanged full run passed 4/4,\nincluding the architecture test; neither timeout nor policy was relaxed.\n"
     },
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 132,
-      "end_line": 132,
+      "start_line": 128,
+      "end_line": 128,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "heading",
-      "start_line": 133,
-      "end_line": 133,
+      "start_line": 129,
+      "end_line": 129,
       "raw": "## Native target compilation\n",
       "level": 2,
       "title": "Native target compilation"
@@ -494,75 +484,70 @@
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 134,
-      "end_line": 134,
+      "start_line": 130,
+      "end_line": 130,
       "raw": "\n"
     },
     {
       "id": "b000045",
-      "kind": "table",
-      "start_line": 135,
-      "end_line": 141,
-      "raw": "| Target | Verified output | Execution boundary |\n| --- | --- | --- |\n| Windows x64 | PE32+ device/Core DLLs, three tests, inventory example and public headers | No Windows execution; this SDK uses the WinRT MIDI 1.0 fallback, so the optional Midi2-projection path is not covered by this cross-build |\n| Linux arm64 | ELF device/Core libraries, three tests, inventory example and public headers | libudev/BlueZ D-Bus/ALSA implementation compiled and linked; no Linux execution |\n| Android arm64, API 26 | NDK ELF libraries, three tests, inventory example and public headers | Portable unsupported hardware backend; no Android device execution |\n| iOS arm64 | Device/Core static archives and native Apple bridge object | Mach-O, platform IOS, minimum OS 15.0, SDK 27.0; no device execution |\n| WASM32 pthreads | Static libraries, three test modules, inventory example and public headers | WebAssembly execution in Node; hardware host APIs unsupported |\n",
-      "columns": [
-        "Target",
-        "Verified output",
-        "Execution boundary"
-      ],
-      "rows": [
-        [
-          "Windows x64",
-          "PE32+ device/Core DLLs, three tests, inventory example and public headers",
-          "No Windows execution; this SDK uses the WinRT MIDI 1.0 fallback, so the optional Midi2-projection path is not covered by this cross-build"
-        ],
-        [
-          "Linux arm64",
-          "ELF device/Core libraries, three tests, inventory example and public headers",
-          "libudev/BlueZ D-Bus/ALSA implementation compiled and linked; no Linux execution"
-        ],
-        [
-          "Android arm64, API 26",
-          "NDK ELF libraries, three tests, inventory example and public headers",
-          "Portable unsupported hardware backend; no Android device execution"
-        ],
-        [
-          "iOS arm64",
-          "Device/Core static archives and native Apple bridge object",
-          "Mach-O, platform IOS, minimum OS 15.0, SDK 27.0; no device execution"
-        ],
-        [
-          "WASM32 pthreads",
-          "Static libraries, three test modules, inventory example and public headers",
-          "WebAssembly execution in Node; hardware host APIs unsupported"
-        ]
+      "start_line": 131,
+      "end_line": 135,
+      "raw": "- Target: Windows x64; Verified output: PE32+ device/Core DLLs, three tests, inventory example and public headers; Execution boundary: No Windows execution; this SDK uses the WinRT MIDI 1.0 fallback, so the optional Midi2-projection path is not covered by this cross-build\n- Target: Linux arm64; Verified output: ELF device/Core libraries, three tests, inventory example and public headers; Execution boundary: libudev/BlueZ D-Bus/ALSA implementation compiled and linked; no Linux execution\n- Target: Android arm64, API 26; Verified output: NDK ELF libraries, three tests, inventory example and public headers; Execution boundary: Portable unsupported hardware backend; no Android device execution\n- Target: iOS arm64; Verified output: Device/Core static archives and native Apple bridge object; Execution boundary: Mach-O, platform IOS, minimum OS 15.0, SDK 27.0; no device execution\n- Target: WASM32 pthreads; Verified output: Static libraries, three test modules, inventory example and public headers; Execution boundary: WebAssembly execution in Node; hardware host APIs unsupported\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Target: Windows x64; Verified output: PE32+ device/Core DLLs, three tests, inventory example and public headers; Execution boundary: No Windows execution; this SDK uses the WinRT MIDI 1.0 fallback, so the optional Midi2-projection path is not covered by this cross-build",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Target: Linux arm64; Verified output: ELF device/Core libraries, three tests, inventory example and public headers; Execution boundary: libudev/BlueZ D-Bus/ALSA implementation compiled and linked; no Linux execution",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Target: Android arm64, API 26; Verified output: NDK ELF libraries, three tests, inventory example and public headers; Execution boundary: Portable unsupported hardware backend; no Android device execution",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Target: iOS arm64; Verified output: Device/Core static archives and native Apple bridge object; Execution boundary: Mach-O, platform IOS, minimum OS 15.0, SDK 27.0; no device execution",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Target: WASM32 pthreads; Verified output: Static libraries, three test modules, inventory example and public headers; Execution boundary: WebAssembly execution in Node; hardware host APIs unsupported",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000046",
       "kind": "blank",
-      "start_line": 142,
-      "end_line": 142,
+      "start_line": 136,
+      "end_line": 136,
       "raw": "\n"
     },
     {
       "id": "b000047",
       "kind": "paragraph",
-      "start_line": 143,
-      "end_line": 148,
+      "start_line": 137,
+      "end_line": 142,
       "raw": "The mandatory source/preprocessor architecture gate passed nine device\ntranslation units in native/Windows/Linux/Android/WASM test builds and three in\nthe tests-disabled iOS build. Embedded Core passed 17 translation units, or 18\nwith its browser driver. Core's standalone native gate passed 85. No policy\nbypass, engine, Qt, shared VM or interpreter dependency was introduced. The five\nOS targets compile native C++; WASM follows its separate WebAssembly host model.\n"
     },
     {
       "id": "b000048",
       "kind": "blank",
-      "start_line": 149,
-      "end_line": 149,
+      "start_line": 143,
+      "end_line": 143,
       "raw": "\n"
     },
     {
       "id": "b000049",
       "kind": "heading",
-      "start_line": 150,
-      "end_line": 150,
+      "start_line": 144,
+      "end_line": 144,
       "raw": "## Ownership, migration and installation safety\n",
       "level": 2,
       "title": "Ownership, migration and installation safety"
@@ -570,71 +555,71 @@
     {
       "id": "b000050",
       "kind": "blank",
-      "start_line": 151,
-      "end_line": 151,
+      "start_line": 145,
+      "end_line": 145,
       "raw": "\n"
     },
     {
       "id": "b000051",
       "kind": "paragraph",
-      "start_line": 152,
-      "end_line": 158,
+      "start_line": 146,
+      "end_line": 152,
       "raw": "Fourteen moved source/test/example files match their original bytes after only\npublic include relocation and OS client/queue/test display-name substitutions.\nNo parser, state machine, backend algorithm or functional test assertion changed.\nEight preexisting frame-loop source/test/example files match their earlier\nverification hashes. The other 61 retained tracked Core source files match their\noriginal Git contents. A pre-extraction backup and the existing dirty patch are\npreserved in Core's `build/device-extraction-baseline/`.\n"
     },
     {
       "id": "b000052",
       "kind": "blank",
-      "start_line": 159,
-      "end_line": 159,
+      "start_line": 153,
+      "end_line": 153,
       "raw": "\n"
     },
     {
       "id": "b000053",
       "kind": "paragraph",
-      "start_line": 160,
-      "end_line": 165,
+      "start_line": 154,
+      "end_line": 159,
       "raw": "Core 0.11-to-0.12 upgrade checks removed exactly the obsolete Hardware/Protocols\nheaders while preserving an unrelated sentinel and the old versioned dylib.\nAll 45 current Core headers match the generated build headers and its installed\n0.12 dylib matches the native build. DESTDIR staging, including a prefix with\nspaces, removes only the two obsolete files and preserves an adjacent generic\nheader without touching the unstaged prefix.\n"
     },
     {
       "id": "b000054",
       "kind": "blank",
-      "start_line": 166,
-      "end_line": 166,
+      "start_line": 160,
+      "end_line": 160,
       "raw": "\n"
     },
     {
       "id": "b000055",
       "kind": "paragraph",
-      "start_line": 167,
-      "end_line": 175,
+      "start_line": 161,
+      "end_line": 169,
       "raw": "The device package was built independently against that installed Core, installed\nto a separate prefix, then relocated before consumer configuration. Its two\ninstalled headers match source. CMake removes the build RPATH during installation;\nthe native `__TEXT,__text` section is byte-identical. Both libraries use relocatable\n`@rpath` install names. Core links only libc++/libSystem on macOS and exports no\nHardware/protocol symbols. The device library exports those symbols and imports\nCore plus its native frameworks. Core 0.11 is rejected by the new package's\nminimum-version dependency. SDK-wide installation discovery automatically orders\nCore before this module with no reverse edge.\n"
     },
     {
       "id": "b000056",
       "kind": "blank",
-      "start_line": 176,
-      "end_line": 176,
+      "start_line": 170,
+      "end_line": 170,
       "raw": "\n"
     },
     {
       "id": "b000057",
       "kind": "paragraph",
-      "start_line": 177,
-      "end_line": 179,
+      "start_line": 171,
+      "end_line": 173,
       "raw": "Commands use CMake source or installed-Core mode documented in the README. Tests\nuse `ctest --test-dir build --output-on-failure`, with analogous build subtrees for\nsanitizers, cross targets and consumers. Machine-readable evidence is retained at:\n"
     },
     {
       "id": "b000058",
       "kind": "blank",
-      "start_line": 180,
-      "end_line": 180,
+      "start_line": 174,
+      "end_line": 174,
       "raw": "\n"
     },
     {
       "id": "b000059",
       "kind": "list",
-      "start_line": 181,
-      "end_line": 196,
+      "start_line": 175,
+      "end_line": 190,
       "raw": "- `build/extraction-verification.json`: complete test counts, source/artifact\n  hashes, package safety, linkage and execution limits.\n- `build/extraction-provenance.json`: normalized extraction comparison and\n  preservation of the existing Core work.\n- `build/extraction-linkage.json` and `build/extraction-platforms.json`: library\n  ownership and target binary formats.\n- `build/device-extraction-native-tests.xml` and\n  `build/sanitize/build/device-extraction-sanitizer-tests.xml`: full module tests.\n- `build/sanitize/build/device-extraction-sanitizer-first-tests.xml`: first run\n  with the architecture timeout.\n- `build/installed-core/build/device-extraction-installed-core-build-tests.xml`:\n  independent source build against the installed Core.\n- `build/package-consumer/build/device-extraction-installed-tests.xml`: relocated\n  installed consumer.\n- `build/wasm-threads/build/device-extraction-wasm-tests.xml`: Node contracts.\n- `build/reject-old-core/configure.log`: expected rejection of Core 0.11.\n",
       "items": [
         {
@@ -687,15 +672,15 @@
     {
       "id": "b000060",
       "kind": "blank",
-      "start_line": 197,
-      "end_line": 197,
+      "start_line": 191,
+      "end_line": 191,
       "raw": "\n"
     },
     {
       "id": "b000061",
       "kind": "paragraph",
-      "start_line": 198,
-      "end_line": 202,
+      "start_line": 192,
+      "end_line": 196,
       "raw": "Installation for verification stays inside Workspace in Core's\n`build/device-package/relocated/{core,device}`. The global `~/.local` SDK was not\nupdated. OS permissions, real hardware availability, Windows/Linux/Android/iOS\nruntime execution, mobile installation and production endurance remain outside\nthis verification. See [hardware support and limits](hardware.md).\n"
     }
   ],
@@ -722,7 +707,7 @@
       "level": 2,
       "title": "Dependency and preservation evidence",
       "anchor": "dependency-and-preservation-evidence",
-      "start_line": 43
+      "start_line": 41
     },
     {
       "block_id": "b000031",
@@ -730,7 +715,7 @@
       "level": 2,
       "title": "Historical 0.1.0 extraction validation — 2026-10-15",
       "anchor": "historical-010-extraction-validation--2026-10-15",
-      "start_line": 98
+      "start_line": 96
     },
     {
       "block_id": "b000035",
@@ -738,7 +723,7 @@
       "level": 2,
       "title": "Regression and package checks",
       "anchor": "regression-and-package-checks",
-      "start_line": 105
+      "start_line": 103
     },
     {
       "block_id": "b000043",
@@ -746,7 +731,7 @@
       "level": 2,
       "title": "Native target compilation",
       "anchor": "native-target-compilation",
-      "start_line": 133
+      "start_line": 129
     },
     {
       "block_id": "b000049",
@@ -754,24 +739,24 @@
       "level": 2,
       "title": "Ownership, migration and installation safety",
       "anchor": "ownership-migration-and-installation-safety",
-      "start_line": 150
+      "start_line": 144
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
         "block_id": "b000007",
-        "line": 18,
-        "text": "| Relocated standalone device consumer | 3/3 CTests | Core package lookup disabled; no imported Core target, header or library required |",
+        "line": 16,
+        "text": "- Configuration: Relocated standalone device consumer; Result: 3/3 CTests; Scope: Core package lookup disabled; no imported Core target, header or library required",
         "basis": "lexical_match",
-        "context": "table"
+        "context": "list"
       },
       {
         "block_id": "b000037",
-        "line": 111,
-        "text": "| Independent build against installed Core | 4/4 CTests | No Core source/tools required; imported Core supplies public include and link requirements |",
+        "line": 107,
+        "text": "- Configuration: Independent build against installed Core; Result: 4/4 CTests; Evidence boundary: No Core source/tools required; imported Core supplies public include and link requirements",
         "basis": "lexical_match",
-        "context": "table"
+        "context": "list"
       }
     ],
     "commands": [],
@@ -788,166 +773,10 @@
         "label": "hardware support and limits",
         "target": "hardware.md",
         "kind": "relative",
-        "line": 202
+        "line": 196
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000007",
-        "columns": [
-          "Configuration",
-          "Result",
-          "Scope"
-        ],
-        "rows": [
-          [
-            "Device macOS arm64 Release/shared",
-            "6/6 CTests",
-            "Independent package/source boundary, native hardware, state, protocols, new lifecycle and sealed-record policy"
-          ],
-          [
-            "Device Debug/static, ASan + UBSan",
-            "6/6 CTests",
-            "C++/Objective-C++ instrumentation; C++ warnings as errors"
-          ],
-          [
-            "Device Debug/static, ThreadSanitizer",
-            "6/6 CTests",
-            "Native MIDI thread/poll/close and state/audio-ring concurrency; no race report"
-          ],
-          [
-            "Core macOS Release/shared",
-            "34/34 CTests",
-            "All retained runtime/frame/I/O/value regressions; no Core source implementation change"
-          ],
-          [
-            "Core-only installed consumer",
-            "13/13 CTests",
-            "Device package lookup disabled; standalone Core import and runtime remain intact"
-          ],
-          [
-            "Relocated standalone device consumer",
-            "3/3 CTests",
-            "Core package lookup disabled; no imported Core target, header or library required"
-          ],
-          [
-            "Device-first composed package consumer",
-            "1/1 CTest",
-            "Explicitly imports both packages and compiles both header orders"
-          ],
-          [
-            "Core-first composed package consumer",
-            "1/1 CTest",
-            "Reversed package order; same native integration contract"
-          ],
-          [
-            "WASM32 pthreads, Node 24",
-            "6/6 CTests",
-            "Portable protocols, polling/lifecycle/state and unsupported hardware; policy executes on host"
-          ],
-          [
-            "Windows x64 / Linux arm64 / Android arm64",
-            "Device library, four functional tests, inventory example and three public headers cross-built",
-            "Native PE/ELF; no Core build target; no target execution"
-          ],
-          [
-            "iOS arm64",
-            "Device static archive and Apple bridge cross-built",
-            "Mach-O IOS, minimum OS 15.0, SDK 27.0; no Core build target or device execution"
-          ]
-        ]
-      },
-      {
-        "block_id": "b000037",
-        "columns": [
-          "Configuration",
-          "Result",
-          "Evidence boundary"
-        ],
-        "rows": [
-          [
-            "macOS arm64 Release, source Core dependency",
-            "4/4 CTests",
-            "Hardware, bounded state, protocols and architecture policy; public headers and inventory example built"
-          ],
-          [
-            "macOS Debug/static, ASan + UBSan",
-            "4/4 CTests",
-            "Core and device C++ instrumented; native Objective-C++ bridge instrumented; C++ warnings treated as errors"
-          ],
-          [
-            "Independent build against installed Core",
-            "4/4 CTests",
-            "No Core source/tools required; imported Core supplies public include and link requirements"
-          ],
-          [
-            "Relocated installed device/Core consumer",
-            "3/3 CTests",
-            "Public API, protocols, native hardware contracts and FrameLoop coexist across the package boundary"
-          ],
-          [
-            "Core-only native regression",
-            "34/34 CTests",
-            "Retained runtime/value/I/O behavior, examples and device-boundary guard"
-          ],
-          [
-            "Core-only ASan + UBSan",
-            "12/12 focused CTests",
-            "FrameLoop/example, Runtime, Query, Thread, shared payloads, realtime, I/O, cleanup, reuse and ownership boundary"
-          ],
-          [
-            "Relocated Core-only consumer",
-            "13/13 CTests",
-            "Upgraded package imports no device target or PkgConfig; retained frame and I/O contracts"
-          ],
-          [
-            "Values-only installed consumer",
-            "3/3 CTests",
-            "No runtime, Threads or device dependency imports"
-          ],
-          [
-            "Emscripten pthreads, Node 24",
-            "3/3 CTests",
-            "Portable protocol/state and explicit unsupported hardware contracts; no browser device bridge"
-          ]
-        ]
-      },
-      {
-        "block_id": "b000045",
-        "columns": [
-          "Target",
-          "Verified output",
-          "Execution boundary"
-        ],
-        "rows": [
-          [
-            "Windows x64",
-            "PE32+ device/Core DLLs, three tests, inventory example and public headers",
-            "No Windows execution; this SDK uses the WinRT MIDI 1.0 fallback, so the optional Midi2-projection path is not covered by this cross-build"
-          ],
-          [
-            "Linux arm64",
-            "ELF device/Core libraries, three tests, inventory example and public headers",
-            "libudev/BlueZ D-Bus/ALSA implementation compiled and linked; no Linux execution"
-          ],
-          [
-            "Android arm64, API 26",
-            "NDK ELF libraries, three tests, inventory example and public headers",
-            "Portable unsupported hardware backend; no Android device execution"
-          ],
-          [
-            "iOS arm64",
-            "Device/Core static archives and native Apple bridge object",
-            "Mach-O, platform IOS, minimum OS 15.0, SDK 27.0; no device execution"
-          ],
-          [
-            "WASM32 pthreads",
-            "Static libraries, three test modules, inventory example and public headers",
-            "WebAssembly execution in Node; hardware host APIs unsupported"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

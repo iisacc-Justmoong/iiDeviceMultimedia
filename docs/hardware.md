@@ -25,13 +25,11 @@ MIDI transports native-endian 32-bit [Universal MIDI Packets](https://midi.org/m
 
 ## Platform backends
 
-| Platform | USB/HID and topology | Bluetooth LE | Audio | MIDI |
-|---|---|---|---|---|
-| macOS | IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications | CoreBluetooth central, asynchronous service/characteristic discovery | AudioQueue float32, CoreAudio device IDs and device-change notifications | CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination |
-| Linux | libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls | BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications | ALSA PCM nonblocking read/write, udev sound topology | ALSA UMP sequencer, announcements and virtual ports |
-| Windows | SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports | C++/WinRT BLE advertisement watcher and GATT | WASAPI shared-mode float32, MMDevice IDs and device watcher | `Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports |
-| iOS | Generic USB host and raw HID APIs unavailable | CoreBluetooth | AudioQueue on the default session route; route-change notifications | CoreMIDI UMP and virtual endpoints |
-| Android / WASM | No Hardware device-family backend in this version | unsupported | unsupported | unsupported |
+- Platform: macOS; USB/HID and topology: IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications; Bluetooth LE: CoreBluetooth central, asynchronous service/characteristic discovery; Audio: AudioQueue float32, CoreAudio device IDs and device-change notifications; MIDI: CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination
+- Platform: Linux; USB/HID and topology: libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls; Bluetooth LE: BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications; Audio: ALSA PCM nonblocking read/write, udev sound topology; MIDI: ALSA UMP sequencer, announcements and virtual ports
+- Platform: Windows; USB/HID and topology: SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports; Bluetooth LE: C++/WinRT BLE advertisement watcher and GATT; Audio: WASAPI shared-mode float32, MMDevice IDs and device watcher; MIDI: `Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports
+- Platform: iOS; USB/HID and topology: Generic USB host and raw HID APIs unavailable; Bluetooth LE: CoreBluetooth; Audio: AudioQueue on the default session route; route-change notifications; MIDI: CoreMIDI UMP and virtual endpoints
+- Platform: Android / WASM; USB/HID and topology: No Hardware device-family backend in this version; Bluetooth LE: unsupported; Audio: unsupported; MIDI: unsupported
 
 The Android/WASM limitation applies to `Hardware`; Core Channel file/serial I/O remains a separate optional contract. Protocol parsers and bounded dispatch state are portable and build on these targets. A browser WebUSB/WebHID/WebBluetooth/WebAudio/WebMIDI permission bridge and Android USB/Bluetooth/AAudio/AMidi host integration have not been implemented. An unsupported operation returns `ErrorCode::unsupported` rather than simulated device data.
 
