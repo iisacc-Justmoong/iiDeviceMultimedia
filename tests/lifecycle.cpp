@@ -58,6 +58,17 @@ int main() {
           "closed poll has a device-owned error");
     check(bool(devices.close()) && devices.stats().pending == 0,
           "repeated close is successful and clears queued events");
+    // Retiring the last handler capture can itself release the host. The
+    // close operation must keep its bookkeeping alive past that release.
+    std::unique_ptr<Hardware> nested;
+    struct Release final {
+      std::unique_ptr<Hardware> &owner;
+      ~Release() { owner.reset(); }
+    };
+    auto last = std::make_shared<Release>(nested);
+    nested = std::make_unique<Hardware>([last](HardwareEvent) {});
+    last.reset();
+    check(bool(nested->close()) && !nested, "close survives last capture release");
     std::cout << "independent device lifecycle contracts passed\n";
     return 0;
   } catch (const std::exception &error) {

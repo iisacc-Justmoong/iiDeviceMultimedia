@@ -116,7 +116,7 @@ int main() {
     event.endpoint = thrown;
     check(throwing.publish(event), "throwing handler event admitted");
     bool propagated = false;
-    try { (void)throwing.dispatch(); }
+    try { (void)throwing.dispatch(detail::DispatchFailure::propagate); }
     catch (const std::runtime_error &) { propagated = true; }
     throwing.deactivate(thrown);
     throwing.await_endpoint(thrown);
@@ -125,6 +125,15 @@ int main() {
     throwing.activate(thrown);
     check(throwing.publish(event) && throwing.dispatch() == 1,
           "dispatch recovers after a handler exception");
+    HardwareOptions isolatedOptions;
+    int called = 0;
+    detail::HardwareState isolated([&](HardwareEvent) {
+        if (++called == 1) throw std::runtime_error("one failed input");
+    }, isolatedOptions);
+    check(isolated.publish({}) && isolated.publish({}), "two input events");
+    check(isolated.dispatch() == 1 && called == 2 &&
+          isolated.stats().dropped == 1 && isolated.stats().pending == 0,
+          "failed input counted without delaying the next input");
     detail::AudioRing concurrent(64);
     std::atomic<bool> corrupt = false;
     std::jthread producer([&] {

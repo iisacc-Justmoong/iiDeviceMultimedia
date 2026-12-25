@@ -75,7 +75,8 @@ public:
   Hardware(const Hardware &) = delete;
   Hardware &operator=(const Hardware &) = delete;
   // One caller at a time; recursive/concurrent pumping returns busy. Handler
-  // exceptions propagate after the active-poll accounting is released.
+  // failures count as dropped inputs. A successful poll reports delivered
+  // events only. Collection failures return system_error and permit retry.
   [[nodiscard]] Result<std::size_t> poll();
   [[nodiscard]] Result<std::vector<DeviceInfo>> enumerate(DeviceKind);
   [[nodiscard]] Result<void> watch(DeviceKind);

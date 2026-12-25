@@ -1,5 +1,15 @@
 #include <iiDeviceMultimedia/IO/Hardware.h>
 #include <iiSDKCore/IO/Channel.h>
+#include <iiSDKCore/IO/NativeFile.h>
+#include <cstdio>
+#include <memory>
+#if defined(_WIN32)
+#define NOMINMAX
+#include <windows.h>
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
 #include <iiSDKCore/Runtime/FrameLoop.h>
 #include <algorithm>
 #include <array>
@@ -11,6 +21,24 @@ using namespace std::chrono_literals;
 bool core_first_headers();
 bool device_first_headers();
 namespace {
+// Only the application supplies a file. Core adopts a duplicate and owns
+// its close, independent of the device package and the temporary FILE.
+ii::io::Result<ii::io::Channel> roundtrip_file() {
+  std::unique_ptr<std::FILE, decltype(&std::fclose)> file(std::tmpfile(), &std::fclose);
+  if (!file) throw std::runtime_error("cannot create temporary channel fixture");
+#if defined(_WIN32)
+  HANDLE handle{};
+  auto process = GetCurrentProcess();
+  const auto source = reinterpret_cast<HANDLE>(_get_osfhandle(_fileno(file.get())));
+  if (!DuplicateHandle(process, source, process, &handle, 0, FALSE, DUPLICATE_SAME_ACCESS))
+    throw std::runtime_error("cannot duplicate temporary channel fixture");
+  const auto owned = reinterpret_cast<std::intptr_t>(handle);
+#else
+  const auto owned = ::dup(::fileno(file.get()));
+  if (owned < 0) throw std::runtime_error("cannot duplicate temporary channel fixture");
+#endif
+  return ii::io::NativeFile::adopt(owned, ii::io::Access::read_write);
+}
 void check(bool condition, const char *message) {
   if (!condition)
     throw std::runtime_error(message);
@@ -50,8 +78,7 @@ int main() {
 
     const ii::device::protocol::USBSetup request{.request = 6, .length = 18};
     const auto encoded = request.encode();
-    auto file = ii::io::open_file("composition-roundtrip.bin",
-        {.access = ii::io::Access::read_write, .creation = ii::io::Creation::truncate});
+    auto file = roundtrip_file();
     check(bool(file), "Core channel opens independently");
     check(file->write(encoded).value_or(0) == encoded.size(), "device bytes through Core I/O");
     check(bool(file->seek(0)), "Core byte cursor");

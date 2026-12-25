@@ -42,7 +42,7 @@ bool HardwareState::publish(HardwareEvent event) {
   ++count_;
   return true;
 }
-std::size_t HardwareState::dispatch() {
+std::size_t HardwareState::dispatch(DispatchFailure policy) {
   std::size_t dispatched = 0;
   for (std::size_t i = 0; i < options.dispatch_batch; ++i) {
     std::optional<HardwareEvent> event;
@@ -74,7 +74,13 @@ std::size_t HardwareState::dispatch() {
       handler_(std::move(*event));
     } catch (...) {
       finish();
-      throw;
+      if (policy == DispatchFailure::propagate)
+        throw;
+      // The failed handler has consumed one bounded dispatch slot. Its
+      // endpoint must be retired before delivering the next input.
+      std::lock_guard lock(mutex_);
+      ++dropped_;
+      continue;
     }
     finish();
     std::lock_guard lock(mutex_);
@@ -164,14 +170,28 @@ std::size_t AudioRing::read(std::span<float> samples) noexcept {
   return count;
 }
 } // namespace detail
+// Keep the public handle one pointer wide. poll() and close() pin only
+// driver data, never the public object that a handler may release.
 struct Hardware::Impl {
-  std::mutex control;
-  std::shared_ptr<detail::HardwareState> state;
-  std::unique_ptr<detail::NativeHardware> native;
-  std::thread::id polling_thread;
-  bool polling = false;
-  bool closed = false;
-  bool cleaning = false, cleaned = false;
+  struct Driver final {
+    std::mutex control;
+    std::shared_ptr<detail::HardwareState> state;
+    std::unique_ptr<detail::NativeHardware> native;
+    std::thread::id polling_thread;
+    bool polling = false;
+    bool closed = false;
+    bool cleaning = false, cleaned = false;
+
+    // A final release during dispatch cannot wait for its own poll.
+    // The last pin retires native producers before callback captures.
+    ~Driver() {
+      if (state && !cleaned) {
+        native.reset();
+        state->retire();
+      }
+    }
+  };
+  const std::shared_ptr<Driver> driver = std::make_shared<Driver>();
 };
 Hardware::Hardware(HardwareHandler handler, HardwareOptions options)
     : impl_(std::make_unique<Impl>()) {
@@ -187,68 +207,79 @@ Hardware::Hardware(HardwareHandler handler, HardwareOptions options)
                            !protocol::BluetoothUUID::parse(value);
                   }))
     throw std::invalid_argument("invalid USB interface GUID");
-  impl_->state =
+  impl_->driver->state =
       std::make_shared<detail::HardwareState>(std::move(handler), options);
-  impl_->native = std::make_unique<detail::NativeHardware>(impl_->state);
+  impl_->driver->native = std::make_unique<detail::NativeHardware>(impl_->driver->state);
 }
 Hardware::~Hardware() {
-  if (!close())
-    std::terminate();
+  if (!close()) {
+    const auto driver = impl_->driver;
+    std::lock_guard lock(driver->control);
+    driver->closed = true;
+    driver->state->stop();
+  }
 }
 Result<std::size_t> Hardware::poll() {
+  const auto driver = impl_->driver;
   {
-    std::lock_guard lock(impl_->control);
-    if (impl_->closed)
+    std::lock_guard lock(driver->control);
+    if (driver->closed)
       return failure(ErrorCode::closed);
-    if (impl_->polling)
+    if (driver->polling)
       return failure(ErrorCode::busy);
-    impl_->polling = true;
-    impl_->polling_thread = std::this_thread::get_id();
+    driver->polling = true;
+    driver->polling_thread = std::this_thread::get_id();
   }
   struct Finish final {
-    Impl &owner;
+    Impl::Driver &owner;
     ~Finish() {
       std::lock_guard lock(owner.control);
       owner.polling = false;
       owner.polling_thread = {};
     }
-  } finish{*impl_};
-  {
-    std::lock_guard lock(impl_->control);
-    if (impl_->closed)
-      return failure(ErrorCode::closed);
-    impl_->native->collect();
+  } finish{*driver};
+  try {
+    {
+      std::lock_guard lock(driver->control);
+      if (driver->closed)
+        return failure(ErrorCode::closed);
+      driver->native->collect();
+    }
+    return driver->state->dispatch();
+  } catch (...) {
+    // Collection/bookkeeping failures are poll errors. Finish still
+    // releases the recursion guard so that the host can retry.
+    return failure(ErrorCode::system_error);
   }
-  return impl_->state->dispatch();
 }
 Result<std::vector<DeviceInfo>> Hardware::enumerate(DeviceKind kind) {
   if (!valid_kind(kind))
     return failure(ErrorCode::invalid_argument);
-  std::lock_guard lock(impl_->control);
-  if (impl_->closed)
+  std::lock_guard lock(impl_->driver->control);
+  if (impl_->driver->closed)
     return failure(ErrorCode::closed);
-  return impl_->native->enumerate(kind);
+  return impl_->driver->native->enumerate(kind);
 }
 Result<void> Hardware::watch(DeviceKind kind) {
   if (!valid_kind(kind))
     return failure(ErrorCode::invalid_argument);
-  std::lock_guard lock(impl_->control);
-  if (impl_->closed)
+  std::lock_guard lock(impl_->driver->control);
+  if (impl_->driver->closed)
     return failure(ErrorCode::closed);
-  return impl_->native->watch(kind);
+  return impl_->driver->native->watch(kind);
 }
 #define II_HW_CALL(method, ...)                                                \
-  std::lock_guard lock(impl_->control);                                        \
-  if (impl_->closed)                                                           \
+  std::lock_guard lock(impl_->driver->control);                                        \
+  if (impl_->driver->closed)                                                           \
     return failure(ErrorCode::closed);                                         \
-  return impl_->native->method(__VA_ARGS__)
+  return impl_->driver->native->method(__VA_ARGS__)
 #define II_HW_OPEN(method, ...)                                                \
-  std::lock_guard lock(impl_->control);                                        \
-  if (impl_->closed)                                                           \
+  std::lock_guard lock(impl_->driver->control);                                        \
+  if (impl_->driver->closed)                                                           \
     return failure(ErrorCode::closed);                                         \
-  if (!impl_->state->has_capacity())                                           \
+  if (!impl_->driver->state->has_capacity())                                           \
     return failure(ErrorCode::busy);                                           \
-  return impl_->native->method(__VA_ARGS__)
+  return impl_->driver->native->method(__VA_ARGS__)
 Result<Endpoint> Hardware::open_usb(std::string_view id) {
   II_HW_OPEN(open, DeviceKind::usb, id);
 }
@@ -259,7 +290,7 @@ Result<std::vector<std::byte>>
 Hardware::usb_control(Endpoint ep, protocol::USBSetup setup,
                       std::span<const std::byte> output,
                       std::chrono::milliseconds timeout) {
-  if (setup.length > impl_->state->options.max_payload_bytes ||
+  if (setup.length > impl_->driver->state->options.max_payload_bytes ||
       timeout.count() <= 0 || timeout.count() > 60000 ||
       ((setup.request_type & 0x80) ? !output.empty()
                                    : output.size() != setup.length))
@@ -275,7 +306,7 @@ Result<std::vector<std::byte>> Hardware::hid_get(Endpoint ep,
                                                  std::size_t length) {
   if (type < protocol::HIDReportType::input ||
       type > protocol::HIDReportType::feature || !length ||
-      length > impl_->state->options.max_payload_bytes)
+      length > impl_->driver->state->options.max_payload_bytes)
     return failure(ErrorCode::invalid_argument);
   II_HW_CALL(hid_get, ep, type, id, length);
 }
@@ -284,7 +315,7 @@ Result<void> Hardware::hid_set(Endpoint ep, protocol::HIDReportType type,
                                std::span<const std::byte> bytes) {
   if (type < protocol::HIDReportType::input ||
       type > protocol::HIDReportType::feature || bytes.empty() ||
-      bytes.size() > impl_->state->options.max_payload_bytes ||
+      bytes.size() > impl_->driver->state->options.max_payload_bytes ||
       (id && bytes.front() != std::byte(id)))
     return failure(ErrorCode::invalid_argument);
   II_HW_CALL(hid_set, ep, type, id, bytes);
@@ -308,7 +339,7 @@ Result<void> Hardware::gatt_write(Endpoint ep, protocol::BluetoothUUID service,
                                   protocol::BluetoothUUID characteristic,
                                   std::span<const std::byte> data,
                                   bool response) {
-  if (data.size() > impl_->state->options.max_payload_bytes)
+  if (data.size() > impl_->driver->state->options.max_payload_bytes)
     return failure(ErrorCode::invalid_argument);
   II_HW_CALL(gatt, ep, service, characteristic, 1, data, response);
 }
@@ -353,7 +384,7 @@ Result<void> Hardware::midi_send(Endpoint ep,
                                  std::span<const protocol::UMP> packets) {
   if (packets.empty() ||
       packets.size() >
-          impl_->state->options.max_payload_bytes / sizeof(protocol::UMP))
+          impl_->driver->state->options.max_payload_bytes / sizeof(protocol::UMP))
     return failure(ErrorCode::invalid_argument);
   for (const auto &packet : packets) {
     if (packet.size < 1 || packet.size > 4)
@@ -367,47 +398,48 @@ Result<void> Hardware::midi_send(Endpoint ep,
 }
 Result<void> Hardware::close(Endpoint ep) {
   {
-    std::lock_guard lock(impl_->control);
-    if (impl_->polling || impl_->cleaning)
+    std::lock_guard lock(impl_->driver->control);
+    if (impl_->driver->polling || impl_->driver->cleaning)
       return failure(ErrorCode::busy);
-    if (impl_->closed)
+    if (impl_->driver->closed)
       return failure(ErrorCode::closed);
-    auto result = impl_->native->close(ep);
+    auto result = impl_->driver->native->close(ep);
     if (!result)
       return result;
-    impl_->state->deactivate(ep);
+    impl_->driver->state->deactivate(ep);
   }
   // No public poll can be active during endpoint retirement.
-  impl_->state->await_endpoint(ep);
+  impl_->driver->state->await_endpoint(ep);
   return {};
 }
 #undef II_HW_CALL
 #undef II_HW_OPEN
 Result<void> Hardware::close() {
+  const auto driver = impl_->driver;
   {
-    std::lock_guard lock(impl_->control);
-    if (impl_->cleaned)
+    std::lock_guard lock(driver->control);
+    if (driver->cleaned)
       return {};
-    if (impl_->cleaning || (impl_->polling &&
-        impl_->polling_thread == std::this_thread::get_id()))
+    if (driver->cleaning || (driver->polling &&
+        driver->polling_thread == std::this_thread::get_id()))
       return failure(ErrorCode::busy);
-    impl_->closed = true;
-    impl_->state->stop();
-    if (impl_->polling)
+    driver->closed = true;
+    driver->state->stop();
+    if (driver->polling)
       return failure(ErrorCode::busy);
-    impl_->cleaning = true;
+    driver->cleaning = true;
   }
-  impl_->native.reset();
+  driver->native.reset();
   // Retire captures outside both locks while reentrant close observes busy.
-  impl_->state->retire();
+  driver->state->retire();
   {
-    std::lock_guard lock(impl_->control);
-    impl_->cleaned = true;
-    impl_->cleaning = false;
+    std::lock_guard lock(driver->control);
+    driver->cleaned = true;
+    driver->cleaning = false;
   }
   return {};
 }
 HardwareStats Hardware::stats() const {
-  return impl_->state ? impl_->state->stats() : HardwareStats{};
+  return impl_->driver->state ? impl_->driver->state->stats() : HardwareStats{};
 }
 } // namespace ii::device

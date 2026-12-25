@@ -8,11 +8,13 @@
 #include <thread>
 
 namespace ii::device::detail {
+// Strict dispatch is reserved for callers explicitly handling exceptions.
+enum class DispatchFailure { isolate, propagate };
 class HardwareState final {
 public:
   HardwareState(HardwareHandler, HardwareOptions);
   bool publish(HardwareEvent);
-  std::size_t dispatch();
+  std::size_t dispatch(DispatchFailure policy = DispatchFailure::isolate);
   void stop();
   void retire();
   void activate(Endpoint);
