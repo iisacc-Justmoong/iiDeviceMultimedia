@@ -53,8 +53,9 @@ calling thread. Zero deliveries is a successful poll. The host owns cadence;
 no automatic timer slot, generic worker pool or implicit event loop is created.
 The previous `dispatch_interval` scheduling option is removed. Core applications
 can schedule the call from their own EventLoop timer as shown in
-[independence.md](independence.md). Reentrant/concurrent polling returns busy;
-handler exceptions propagate after all active bookkeeping is retired.
+[independence.md](independence.md). Reentrant or concurrent polling returns busy.
+A throwing handler consumes one dispatch slot and increments the drop count.
+Delivery continues within the current batch.
 
 `HardwareOptions` bounds queued events, active endpoints, total dynamic payload per event, dispatch batch. The default event/endpoint cap is 256 and per-event dynamic payload is 65,536 bytes, including bytes, PCM samples, UMP records and strings. Full/oversized events are dropped and counted in `HardwareStats::dropped`. Events admitted to the queue preserve FIFO order; topology events can also be dropped, so consumers reconcile with enumeration after overflow. BlueZ in-flight requests are bounded by the event cap. Returned enumeration vectors are snapshots and are not charged to the event queue.
 
@@ -102,3 +103,14 @@ if (inputs && !inputs->empty()) {
 `examples/hardware.cpp` performs read-only inventory without starting a scan or microphone. `tests/protocols.cpp` covers binary formats and malformed input. `tests/hardware_state.cpp` covers combined payload/capacity, stale callbacks, active-delivery quiescence, quota reuse and concurrent audio-ring order. `tests/hardware.cpp` checks public validation and available native enumeration; on macOS it creates a CoreMIDI destination, observes addition, sends MIDI 2.0 UMP through the OS, receives it through host polling, observes removal, and repeatedly reuses endpoint capacity. The test also closes every MIDI hub, recreates the native notification pump, receives another OS-routed message, and checks addition/removal again. Installed consumers repeat public protocol/hardware contracts. Source/build, native execution, cross-compilation and physical-device evidence are recorded separately in [validation.md](validation.md).
 
 The inventory example is excluded from the default build. Configure with `-DIIDEVICEMULTIMEDIA_BUILD_EXAMPLES=ON` to build it explicitly; registered tests remain controlled by `BUILD_TESTING`. The example target policy is checked for Ninja and Makefile generators.
+
+## 전달 실패의 집계
+
+`poll()`의 성공값은 실제로 전달을 마친 이벤트 수이다. 핸들러가 예외를 던진 입력은 `HardwareStats::dropped`에 포함한다. 실패한 입력을 자동으로 다시 호출하지 않으므로 후속 입력과 분리된다. 수집 단계 자체가 실패하면 `system_error`를 반환하고 진행 중인 폴링 상태를 정리한다. 호스트는 다음 주기에 다시 폴링할 수 있다.
+
+---
+수정: Codex (GPT-6) · 2026-12-26 00:09 KST · 장치 이벤트 처리와 수집 오류의 집계 및 재시도 계약을 바로잡는다.
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-26T00:09:13+09:00 | 장치 이벤트 처리와 수집 오류의 집계 및 재시도 계약을 바로잡는다.

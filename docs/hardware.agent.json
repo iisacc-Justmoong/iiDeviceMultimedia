@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/hardware.md",
-    "sha256": "732a68d52a499c11777840b96378dd7e961b234561f621a513757136ee94e045",
-    "bytes": 16571,
-    "line_count": 104,
+    "sha256": "ce6643e36657d57cf207de0823596ff141c410276b5f56128634aab64665b493",
+    "bytes": 17390,
+    "line_count": 116,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -170,10 +170,10 @@
     },
     {
       "id": "b000021",
+      "kind": "list",
       "start_line": 28,
       "end_line": 32,
       "raw": "- Platform: macOS; USB/HID and topology: IOUSBHost control, IOHIDDevice reports/descriptor; IOKit matching/removal notifications; Bluetooth LE: CoreBluetooth central, asynchronous service/characteristic discovery; Audio: AudioQueue float32, CoreAudio device IDs and device-change notifications; MIDI: CoreMIDI protocol 2.0 receive/send, topology notifications, virtual source/destination\n- Platform: Linux; USB/HID and topology: libudev enumeration/monitor, usbfs control, hidraw descriptor/input/output/feature ioctls; Bluetooth LE: BlueZ system D-Bus ObjectManager, discovery filters, GATT and property notifications; Audio: ALSA PCM nonblocking read/write, udev sound topology; MIDI: ALSA UMP sequencer, announcements and virtual ports\n- Platform: Windows; USB/HID and topology: SetupAPI device interfaces, Configuration Manager notifications, WinUSB control, overlapped HID input and HidD reports; Bluetooth LE: C++/WinRT BLE advertisement watcher and GATT; Audio: WASAPI shared-mode float32, MMDevice IDs and device watcher; MIDI: `Windows.Devices.Midi2` UMP when projections/service exist; otherwise deployed WinRT MIDI 1.0 ports\n- Platform: iOS; USB/HID and topology: Generic USB host and raw HID APIs unavailable; Bluetooth LE: CoreBluetooth; Audio: AudioQueue on the default session route; route-change notifications; MIDI: CoreMIDI UMP and virtual endpoints\n- Platform: Android / WASM; USB/HID and topology: No Hardware device-family backend in this version; Bluetooth LE: unsupported; Audio: unsupported; MIDI: unsupported\n",
-      "kind": "list",
       "items": [
         {
           "marker": "-",
@@ -329,105 +329,105 @@
       "id": "b000039",
       "kind": "paragraph",
       "start_line": 50,
-      "end_line": 57,
-      "raw": "Native callbacks copy/enqueue data. The host calls `poll()` to serialize native\ncollection with commands, then deliver at most `dispatch_batch` events on its\ncalling thread. Zero deliveries is a successful poll. The host owns cadence;\nno automatic timer slot, generic worker pool or implicit event loop is created.\nThe previous `dispatch_interval` scheduling option is removed. Core applications\ncan schedule the call from their own EventLoop timer as shown in\n[independence.md](independence.md). Reentrant/concurrent polling returns busy;\nhandler exceptions propagate after all active bookkeeping is retired.\n"
+      "end_line": 58,
+      "raw": "Native callbacks copy/enqueue data. The host calls `poll()` to serialize native\ncollection with commands, then deliver at most `dispatch_batch` events on its\ncalling thread. Zero deliveries is a successful poll. The host owns cadence;\nno automatic timer slot, generic worker pool or implicit event loop is created.\nThe previous `dispatch_interval` scheduling option is removed. Core applications\ncan schedule the call from their own EventLoop timer as shown in\n[independence.md](independence.md). Reentrant or concurrent polling returns busy.\nA throwing handler consumes one dispatch slot and increments the drop count.\nDelivery continues within the current batch.\n"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 58,
-      "end_line": 58,
+      "start_line": 59,
+      "end_line": 59,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "paragraph",
-      "start_line": 59,
-      "end_line": 59,
+      "start_line": 60,
+      "end_line": 60,
       "raw": "`HardwareOptions` bounds queued events, active endpoints, total dynamic payload per event, dispatch batch. The default event/endpoint cap is 256 and per-event dynamic payload is 65,536 bytes, including bytes, PCM samples, UMP records and strings. Full/oversized events are dropped and counted in `HardwareStats::dropped`. Events admitted to the queue preserve FIFO order; topology events can also be dropped, so consumers reconcile with enumeration after overflow. BlueZ in-flight requests are bounded by the event cap. Returned enumeration vectors are snapshots and are not charged to the event queue.\n"
     },
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 60,
-      "end_line": 60,
+      "start_line": 61,
+      "end_line": 61,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "paragraph",
-      "start_line": 61,
-      "end_line": 61,
+      "start_line": 62,
+      "end_line": 62,
       "raw": "Apple native command/collector/destructor entry points and the private MIDI worker own autorelease pools, so command-line and C++ worker hosts do not leak temporary Foundation objects through a missing GUI pool. Apple audio callbacks use preallocated single-producer/single-consumer rings and AudioQueue buffers. They neither allocate nor lock to transfer samples. Overrun is reported from the collector; output starvation emits silence. Other native callback families may allocate bounded payload copies and use the queue mutex. The host poll dispatcher is separate from the audio realtime thread. Linux and Windows use nonblocking PCM pumps/available-buffer writes. ALSA buffer capacity/latency is negotiated by the OS; `queued_frames` is a requested capacity, not an exact guarantee on all drivers.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 62,
-      "end_line": 62,
+      "start_line": 63,
+      "end_line": 63,
       "raw": "\n"
     },
     {
       "id": "b000045",
       "kind": "paragraph",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 64,
+      "end_line": 64,
       "raw": "The pure parser `midi1_message` rejects group loss, invalid data bits, and MIDI 2.0 downconversion when converting UMP for a byte-only port. Commands are serialized per hub and return typed errors. USB controls have an explicit 1–60,000 ms deadline. Native control calls and some OS enumeration/GATT calls can block; submit them to a host worker when the host requires responsive GUI/game dispatch. Windows media/WinRT commands require a host-initialized MTA caller and return `busy` from an STA or an uninitialized thread. The host keeps COM initialized until it has closed all hubs and released their media references, and closes those references from an initialized MTA. The SDK does not initialize/uninitialize COM around an individual call while retaining references beyond it. Already-running native calls are not preempted by a host scheduler budget.\n"
     },
     {
       "id": "b000046",
       "kind": "blank",
-      "start_line": 64,
-      "end_line": 64,
+      "start_line": 65,
+      "end_line": 65,
       "raw": "\n"
     },
     {
       "id": "b000047",
       "kind": "paragraph",
-      "start_line": 65,
-      "end_line": 76,
+      "start_line": 66,
+      "end_line": 77,
       "raw": "`close(endpoint)` succeeds only between active polls; otherwise it returns\nbusy without modifying the endpoint. Successful close releases native resources,\ndrops stale endpoint events and returns quota. Own-callback hub close returns\nbusy without stopping admission. Foreign hub close during active polling stops\nnew commands/events/polls and returns busy without waiting on another dispatcher.\nAfter the current handler and external driver retire, the owner retries close;\nremaining queued handlers are suppressed. Successful close joins native work and\nretires queued data/handler captures outside locks before returning. Repeated\nsuccessful close is idempotent; overlapping cleanup returns busy. See\n[independence.md](independence.md) for the complete lifetime contract. Destroying\na hub from its handler, while close is busy, or while another caller still uses\nit violates object lifetime and terminates.\n"
     },
     {
       "id": "b000048",
       "kind": "blank",
-      "start_line": 77,
-      "end_line": 77,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "\n"
     },
     {
       "id": "b000049",
       "kind": "paragraph",
-      "start_line": 78,
-      "end_line": 78,
+      "start_line": 79,
+      "end_line": 79,
       "raw": "OS disconnect/stop commands can complete asynchronously (notably BLE); a successful local close proves the SDK has released its own endpoint and dispatch state, not that a remote peripheral has already observed the disconnect. CoreMIDI topology notifications use a private CFRunLoop on an owned `std::thread`, shared by active MIDI hubs and stopped/joined when the last hub closes. This allows headless host execution without pumping a GUI run loop. CoreMIDI may retain its original process notification context after all clients close, so watched MIDI topology also reconciles native enumeration every 100 ms. Notifications trigger an earlier scan; periodic reconciliation preserves addition/removal after complete pump recreation. Timing still depends on host pumping and native call duration. A host that initialized CoreMIDI earlier must keep its own original native notification run loop alive. Removing a MIDI virtual endpoint removes it from OS enumeration. Shared OS devices, pairing records, external storage and process allocator pages are not owned by this hub. Memory wiping and immediate RSS reduction are not removal guarantees.\n"
     },
     {
       "id": "b000050",
       "kind": "blank",
-      "start_line": 79,
-      "end_line": 79,
+      "start_line": 80,
+      "end_line": 80,
       "raw": "\n"
     },
     {
       "id": "b000051",
       "kind": "paragraph",
-      "start_line": 80,
-      "end_line": 83,
+      "start_line": 81,
+      "end_line": 84,
       "raw": "CoreMIDI 실행 루프는 반복적인 시간 제한 대신 시스템 알림을 기다린다. 마지막\n소유자가 닫히면 신호를 보존하는 실행 루프 소스로 대기를 깨우고 스레드가\n종료될 때까지 기다린다. 이는 위에서 설명한 토폴로지 알림 누락 복구 주기와는\n별개이다.\n"
     },
     {
       "id": "b000052",
       "kind": "blank",
-      "start_line": 84,
-      "end_line": 84,
+      "start_line": 85,
+      "end_line": 85,
       "raw": "\n"
     },
     {
       "id": "b000053",
       "kind": "heading",
-      "start_line": 85,
-      "end_line": 85,
+      "start_line": 86,
+      "end_line": 86,
       "raw": "## Usage and verification\n",
       "level": 2,
       "title": "Usage and verification"
@@ -435,15 +435,15 @@
     {
       "id": "b000054",
       "kind": "blank",
-      "start_line": 86,
-      "end_line": 86,
+      "start_line": 87,
+      "end_line": 87,
       "raw": "\n"
     },
     {
       "id": "b000055",
       "kind": "fenced_code",
-      "start_line": 87,
-      "end_line": 100,
+      "start_line": 88,
+      "end_line": 101,
       "raw": "```cpp\n#include <iiDeviceMultimedia/IO/Hardware.h>\nii::device::Hardware hardware( [](ii::device::HardwareEvent event) {\n    if (!event.midi.empty()) {\n        auto note = ii::device::protocol::note(event.midi.front());\n        if (note) { /* consume only the required fields */ }\n    }\n});\nauto inputs = hardware.enumerate(ii::device::DeviceKind::midi_input);\nif (inputs && !inputs->empty()) {\n    auto endpoint = hardware.open_midi(inputs->front().id);\n    // Pump hardware.poll(), then close the endpoint between polls.\n}\n```\n",
       "language": "cpp",
       "code": "#include <iiDeviceMultimedia/IO/Hardware.h>\nii::device::Hardware hardware( [](ii::device::HardwareEvent event) {\n    if (!event.midi.empty()) {\n        auto note = ii::device::protocol::note(event.midi.front());\n        if (note) { /* consume only the required fields */ }\n    }\n});\nauto inputs = hardware.enumerate(ii::device::DeviceKind::midi_input);\nif (inputs && !inputs->empty()) {\n    auto endpoint = hardware.open_midi(inputs->front().id);\n    // Pump hardware.poll(), then close the endpoint between polls.\n}\n",
@@ -452,30 +452,118 @@
     {
       "id": "b000056",
       "kind": "blank",
-      "start_line": 101,
-      "end_line": 101,
+      "start_line": 102,
+      "end_line": 102,
       "raw": "\n"
     },
     {
       "id": "b000057",
       "kind": "paragraph",
-      "start_line": 102,
-      "end_line": 102,
+      "start_line": 103,
+      "end_line": 103,
       "raw": "`examples/hardware.cpp` performs read-only inventory without starting a scan or microphone. `tests/protocols.cpp` covers binary formats and malformed input. `tests/hardware_state.cpp` covers combined payload/capacity, stale callbacks, active-delivery quiescence, quota reuse and concurrent audio-ring order. `tests/hardware.cpp` checks public validation and available native enumeration; on macOS it creates a CoreMIDI destination, observes addition, sends MIDI 2.0 UMP through the OS, receives it through host polling, observes removal, and repeatedly reuses endpoint capacity. The test also closes every MIDI hub, recreates the native notification pump, receives another OS-routed message, and checks addition/removal again. Installed consumers repeat public protocol/hardware contracts. Source/build, native execution, cross-compilation and physical-device evidence are recorded separately in [validation.md](validation.md).\n"
     },
     {
       "id": "b000058",
       "kind": "blank",
-      "start_line": 103,
-      "end_line": 103,
+      "start_line": 104,
+      "end_line": 104,
       "raw": "\n"
     },
     {
       "id": "b000059",
       "kind": "paragraph",
-      "start_line": 104,
-      "end_line": 104,
+      "start_line": 105,
+      "end_line": 105,
       "raw": "The inventory example is excluded from the default build. Configure with `-DIIDEVICEMULTIMEDIA_BUILD_EXAMPLES=ON` to build it explicitly; registered tests remain controlled by `BUILD_TESTING`. The example target policy is checked for Ninja and Makefile generators.\n"
+    },
+    {
+      "id": "b000060",
+      "kind": "blank",
+      "start_line": 106,
+      "end_line": 106,
+      "raw": "\n"
+    },
+    {
+      "id": "b000061",
+      "kind": "heading",
+      "start_line": 107,
+      "end_line": 107,
+      "raw": "## 전달 실패의 집계\n",
+      "level": 2,
+      "title": "전달 실패의 집계"
+    },
+    {
+      "id": "b000062",
+      "kind": "blank",
+      "start_line": 108,
+      "end_line": 108,
+      "raw": "\n"
+    },
+    {
+      "id": "b000063",
+      "kind": "paragraph",
+      "start_line": 109,
+      "end_line": 109,
+      "raw": "`poll()`의 성공값은 실제로 전달을 마친 이벤트 수이다. 핸들러가 예외를 던진 입력은 `HardwareStats::dropped`에 포함한다. 실패한 입력을 자동으로 다시 호출하지 않으므로 후속 입력과 분리된다. 수집 단계 자체가 실패하면 `system_error`를 반환하고 진행 중인 폴링 상태를 정리한다. 호스트는 다음 주기에 다시 폴링할 수 있다.\n"
+    },
+    {
+      "id": "b000064",
+      "kind": "blank",
+      "start_line": 110,
+      "end_line": 110,
+      "raw": "\n"
+    },
+    {
+      "id": "b000065",
+      "kind": "thematic_break",
+      "start_line": 111,
+      "end_line": 111,
+      "raw": "---\n"
+    },
+    {
+      "id": "b000066",
+      "kind": "paragraph",
+      "start_line": 112,
+      "end_line": 112,
+      "raw": "수정: Codex (GPT-6) · 2026-12-26 00:09 KST · 장치 이벤트 처리와 수집 오류의 집계 및 재시도 계약을 바로잡는다.\n"
+    },
+    {
+      "id": "b000067",
+      "kind": "blank",
+      "start_line": 113,
+      "end_line": 113,
+      "raw": "\n"
+    },
+    {
+      "id": "b000068",
+      "kind": "heading",
+      "start_line": 114,
+      "end_line": 114,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000069",
+      "kind": "blank",
+      "start_line": 115,
+      "end_line": 115,
+      "raw": "\n"
+    },
+    {
+      "id": "b000070",
+      "kind": "list",
+      "start_line": 116,
+      "end_line": 116,
+      "raw": "- 변경: Codex | 2026-12-26T00:09:13+09:00 | 장치 이벤트 처리와 수집 오류의 집계 및 재시도 계약을 바로잡는다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-26T00:09:13+09:00 | 장치 이벤트 처리와 수집 오류의 집계 및 재시도 계약을 바로잡는다.",
+          "checked": null
+        }
+      ]
     }
   ],
   "outline": [
@@ -525,7 +613,23 @@
       "level": 2,
       "title": "Usage and verification",
       "anchor": "usage-and-verification",
-      "start_line": 85
+      "start_line": 86
+    },
+    {
+      "block_id": "b000061",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "전달 실패의 집계",
+      "anchor": "전달-실패의-집계",
+      "start_line": 107
+    },
+    {
+      "block_id": "b000068",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 114
     }
   ],
   "indexes": {
@@ -560,14 +664,14 @@
       },
       {
         "block_id": "b000043",
-        "line": 61,
+        "line": 62,
         "text": "Apple native command/collector/destructor entry points and the private MIDI worker own autorelease pools, so command-line and C++ worker hosts do not leak temporary Foundation objects through a missing GUI pool. Apple audio callbacks use preallocated single-producer/single-consumer rings and AudioQueue buffers. They neither allocate nor lock to transfer samples. Overrun is reported from the collector; output starvation emits silence. Other native callback families may allocate bounded payload copies and use the queue mutex. The host poll dispatcher is separate from the audio realtime thread. Linux and Windows use nonblocking PCM pumps/available-buffer writes. ALSA buffer capacity/latency is negotiated by the OS; `queued_frames` is a requested capacity, not an exact guarantee on all drivers.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000049",
-        "line": 78,
+        "line": 79,
         "text": "OS disconnect/stop commands can complete asynchronously (notably BLE); a successful local close proves the SDK has released its own endpoint and dispatch state, not that a remote peripheral has already observed the disconnect. CoreMIDI topology notifications use a private CFRunLoop on an owned `std::thread`, shared by active MIDI hubs and stopped/joined when the last hub closes. This allows headless host execution without pumping a GUI run loop. CoreMIDI may retain its original process notification context after all clients close, so watched MIDI topology also reconciles native enumeration every 100 ms. Notifications trigger an earlier scan; periodic reconciliation preserves addition/removal after complete pump recreation. Timing still depends on host pumping and native call duration. A host that initialized CoreMIDI earlier must keep its own original native notification run loop alive. Removing a MIDI virtual endpoint removes it from OS enumeration. Shared OS devices, pairing records, external storage and process allocator pages are not owned by this hub. Memory wiping and immediate RSS reduction are not removal guarantees.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -664,14 +768,14 @@
         "label": "independence.md",
         "target": "independence.md",
         "kind": "relative",
-        "line": 74
+        "line": 75
       },
       {
         "block_id": "b000057",
         "label": "validation.md",
         "target": "validation.md",
         "kind": "relative",
-        "line": 102
+        "line": 103
       }
     ],
     "tables": []
